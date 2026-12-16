@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinbloom — Ideas que se convierten en experiencias</title>
+  <meta name="description" content="Kinbloom es un estudio independiente que crea juegos y aplicaciones móviles simples, lindos y en español. Creadores de Palabiq." />
+  <meta name="theme-color" content="#FBFBFD" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kinbloom — Estudio Independiente de Aplicaciones y Experiencias Digitales" />
+  <meta property="og:description" content="Desarrollamos aplicaciones y juegos digitales pensados para entretener, simplificar y mejorar pequeños momentos de la vida cotidiana." />
+  <meta property="og:locale" content="es_AR" />
+
+  <!-- Favicon SVG Original (Isotipo geométrico Kinbloom: pétalo/prisma de ideas en expansión) -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Tipografía Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       CONFIGURACIÓN CENTRAL DE KINBLOOM (EDITABLE EN UN SOLO LUGAR)
+       ======================================================================== -->
+  <script>
+    /**
+     * CONFIGURACIÓN CENTRAL DE KINBLOOM
+     * Modificá este objeto para actualizar enlaces de Google Play, métricas,
+     * reseñas visibles, videos/tráilers, donaciones y datos de contacto sin tocar
+     * la estructura HTML.
+     */
+    window.KINBLOOM_CONFIG = {
+      studio: {
+        name: "Kinbloom",
+        tagline: "Ideas que se convierten en experiencias.",
+        email: "appskinbloom@gmail.com",
+        // Vacíos: la tarjeta de Instagram y la sección "Apoyar" no se muestran.
+        instagramUrl: "",
+        instagramHandle: "",
+        // Página de desarrollador en Google Play (cuando haya una app publicada).
+        googlePlayDeveloperUrl: "",
+        supportUrl: "",
+        supportLabel: "Apoyar a Kinbloom ❤️"
+      },
+      projects: [
+        {
+          id: "palabiq",
+          name: "Palabiq",
+          // Al publicarse: status "Disponible en Google Play" y googlePlayUrl con el link de la ficha.
+          status: "Muy pronto en Google Play",
+          category: "Juego de palabras",
+          tagline: "9 juegos de palabras en una sola app: uní letras, buscá, adiviná, encadená y relajate. Todo en español.",
+          googlePlayUrl: "",
+          privacyUrl: "palabiq/privacidad/",
+          icon: "assets/palabiq/icono.png",
+          // Puntuación y descargas de Google Play: vacías hasta tener datos reales.
+          downloads: "",
+          rating: "",
+          accentColor: "#6A40E8",
+          trailer: {
+            embedUrl: "",
+            videoUrl: "assets/palabiq/video.mp4",
+            poster: "assets/palabiq/video-portada.jpg",
+            caption: "Un minuto de juego: Clásico con fichas grandes y rayos, Efecto dominó y Pop de palabras."
+          },
+          // Comentarios reales de Google Play, cuando los haya.
+          reviews: [],
+          screenshots: [
+            { src: "assets/palabiq/captura-1.jpg", shortTitle: "Clásico", title: "Uní letras y armá palabras", description: "Uní letras vecinas en cualquier dirección. Fichas ×2 y ×3, rayos, candados y metas distintas en cada nivel." },
+            { src: "assets/palabiq/captura-2.jpg", shortTitle: "Fichas grandes", title: "Fácil de leer desde el primer nivel", description: "Tableros con fichas grandes y colores claros: se juega cómodo con una mano y sin forzar la vista." },
+            { src: "assets/palabiq/captura-3.jpg", shortTitle: "9 juegos", title: "Nueve juegos en una sola app", description: "Clásico, Lluvia de letras, Sopa de letras, Palabra secreta, Pop de palabras, Efecto dominó, Escalera, Memoria flash y Torre de sílabas." },
+            { src: "assets/palabiq/captura-4.jpg", shortTitle: "Sopa de letras", title: "Buscá las palabras del tema", description: "Cada nivel tiene un tema: encontrá todas sus palabras escondidas entre las letras, sin reloj que apure." },
+            { src: "assets/palabiq/captura-5.jpg", shortTitle: "Pop libre", title: "Burbujas para relajarse", description: "En los niveles de pop libre no hay nada que formar: apretá todas las burbujas, como un pop it de verdad." },
+            { src: "assets/palabiq/captura-6.jpg", shortTitle: "Efecto dominó", title: "Encadená palabras", description: "Cada palabra empieza con la última letra de la anterior. La rueda trae las letras de la que sigue, desordenadas." }
+          ]
+        }
+      ],
+      upcoming: {
+        title: "Próximamente",
+        description: "Nuevas ideas y aplicaciones están en desarrollo.",
+        categories: [
+          "Utilidades cotidianas",
+          "Nuevos juegos casuales",
+          "Herramientas simples"
+        ]
+      }
+    };
+  </script>
+
+  <!-- ========================================================================
+       HEADER STICKY
+       ======================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Kinbloom Inicio">
+        <!-- Isotipo geométrico original Kinbloom -->
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="18" fill="#4F46E5" />
+          <path d="M22 18V46" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+          <path d="M27 32L41 18" stroke="#EC4899" stroke-width="6" stroke-linecap="round" />
+          <path d="M27 32L42 46" stroke="#10B981" stroke-width="6" stroke-linecap="round" />
+          <circle cx="44" cy="32" r="4.5" fill="#FFFFFF" />
+        </svg>
+        <span>Kinbloom</span>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link">Inicio</a>
+        <a href="#aplicaciones" class="nav-link">Aplicaciones</a>
+        <a href="#sobre-kinbloom" class="nav-link">Sobre Kinbloom</a>
+        <a href="#apoyar" class="nav-link" data-needs="support">Apoyar</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <!-- Botón Hamburguesa Mobile -->
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+        aria-label="Abrir menú de navegación"
+      >
+        <svg id="iconMenuOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg id="iconMenuClose" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" hidden>
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menú Mobile Desplegable -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menú móvil">
+      <div class="mobile-nav-inner">
+        <div class="mobile-nav-list">
+          <a href="#inicio" class="mobile-nav-link">Inicio</a>
+          <a href="#aplicaciones" class="mobile-nav-link">Aplicaciones</a>
+          <a href="#sobre-kinbloom" class="mobile-nav-link">Sobre Kinbloom</a>
+          <a href="#apoyar" class="mobile-nav-link" data-needs="support">Apoyar</a>
+          <a href="#contacto" class="mobile-nav-link">Contacto</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         1. HERO PRINCIPAL
+         ====================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pills" aria-label="Áreas de creación">
+            <span class="category-pill"><span class="dot dot-indigo"></span>Juegos móviles</span>
+            <span class="category-pill"><span class="dot dot-mint"></span>Utilidades &amp; Herramientas</span>
+            <span class="category-pill"><span class="dot dot-coral"></span>Apps digitales</span>
+          </div>
+
+          <h1 class="hero-title">
+            Ideas que se convierten en <span>experiencias.</span>
+          </h1>
+
+          <p class="hero-description">
+            Desarrollamos aplicaciones y juegos digitales pensados para entretener, simplificar y mejorar pequeños momentos de la vida cotidiana.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#aplicaciones" class="btn btn-primary">
+              <span>Explorar aplicaciones</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#sobre-kinbloom" class="btn btn-secondary">
+              Conocer Kinbloom
+            </a>
+          </div>
+        </div>
+
+        <!-- Composición visual original del universo Kinbloom -->
+        <div class="hero-visual" aria-label="Ilustración del ecosistema digital Kinbloom">
+          <svg viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heroSvgTitle">
+            <title id="heroSvgTitle">Universo creativo de aplicaciones, videojuegos y herramientas Kinbloom</title>
+            <defs>
+              <linearGradient id="bgCardGrad" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F8FAFC" />
+                <stop offset="100%" stop-color="#EEF2FF" />
+              </linearGradient>
+              <linearGradient id="indigoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4F46E5" />
+                <stop offset="100%" stop-color="#6366F1" />
+              </linearGradient>
+              <linearGradient id="coralGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EC4899" />
+                <stop offset="100%" stop-color="#F43F5E" />
+              </linearGradient>
+              <linearGradient id="mintGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="100%" stop-color="#34D399" />
+              </linearGradient>
+            </defs>
+
+            <!-- Lienzo base suave -->
+            <rect width="480" height="360" rx="20" fill="url(#bgCardGrad)" />
+
+            <!-- Órbitas geométricas sutiles -->
+            <circle cx="240" cy="180" r="138" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 6" />
+            <circle cx="240" cy="180" r="92" stroke="#E0E7FF" stroke-width="2" />
+
+            <!-- Nodos flotantes de ecosistemas digitales -->
+            <!-- Tarjeta 1: Juego de palabras (Superior izquierda) -->
+            <g class="float-element">
+              <rect x="28" y="34" width="154" height="84" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+              <rect x="42" y="48" width="32" height="32" rx="10" fill="url(#indigoGrad)" />
+              <text x="58" y="69" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16">Q</text>
+              <rect x="84" y="50" width="76" height="10" rx="5" fill="#111827" />
+              <rect x="84" y="66" width="54" height="8" rx="4" fill="#9CA3AF" />
+              <!-- Fichas de letras -->
+              <rect x="42" y="88" width="24" height="18" rx="5" fill="#EEF2FF" />
+              <text x="54" y="100" text-anchor="middle" fill="#4F46E5" font-weight="700" font-size="10">P</text>
+              <rect x="70" y="88" width="24" height="18" rx="5" fill="#FCE7F3" />
+              <text x="82" y="100" text-anchor="middle" fill="#EC4899" font-weight="700" font-size="10">A</text>
+              <rect x="98" y="88" width="24" height="18" rx="5" fill="#D1FAE5" />
+              <text x="110" y="100" text-anchor="middle" fill="#059669" font-weight="700" font-size="10">L</text>
+              <rect x="126" y="88" width="34" height="18" rx="5" fill="#4F46E5" />
+              <text x="143" y="100" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="9">ABC</text>
+            </g>
+
+            <!-- Tarjeta 2: Utilidad / Calculadora Inteligente (Inferior izquierda) -->
+            <g class="float-element-delayed">
+              <rect x="34" y="232" width="150" height="92" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+              <rect x="48" y="246" width="32" height="32" rx="10" fill="url(#mintGrad)" />
+              <path d="M58 262H70M64 256V268" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+              <rect x="88" y="248" width="78" height="10" rx="5" fill="#111827" />
+              <rect x="88" y="264" width="52" height="8" rx="4" fill="#9CA3AF" />
+              <!-- Mini barras de productividad -->
+              <rect x="48" y="290" width="120" height="8" rx="4" fill="#F3F4F6" />
+              <rect x="48" y="290" width="84" height="8" rx="4" fill="#10B981" />
+              <rect x="48" y="304" width="96" height="8" rx="4" fill="#E5E7EB" />
+            </g>
+
+            <!-- Tarjeta 3: Experiencia Social / Multijugador (Superior derecha) -->
+            <g class="float-element-delayed">
+              <rect x="296" y="42" width="156" height="86" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+              <rect x="310" y="56" width="32" height="32" rx="10" fill="url(#coralGrad)" />
+              <circle cx="322" cy="70" r="4" fill="#FFFFFF" />
+              <circle cx="332" cy="74" r="3.5" fill="#FBCFE8" />
+              <rect x="350" y="58" width="82" height="10" rx="5" fill="#111827" />
+              <rect x="350" y="74" width="60" height="8" rx="4" fill="#9CA3AF" />
+              <rect x="310" y="96" width="60" height="18" rx="9" fill="#FCE7F3" />
+              <text x="340" y="108" text-anchor="middle" fill="#DB2777" font-weight="700" font-size="9.5">Para todos</text>
+              <rect x="376" y="96" width="56" height="18" rx="9" fill="#EEF2FF" />
+              <text x="404" y="108" text-anchor="middle" fill="#4F46E5" font-weight="700" font-size="9.5">Español</text>
+            </g>
+
+            <!-- Tarjeta 4: Nuevas Ideas / Google Play (Inferior derecha) -->
+            <g class="float-element">
+              <rect x="294" y="226" width="158" height="94" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+              <circle cx="324" cy="258" r="16" fill="#EEF2FF" />
+              <path d="M320 251L332 258L320 265V251Z" fill="#4F46E5" />
+              <rect x="348" y="246" width="86" height="10" rx="5" fill="#111827" />
+              <rect x="348" y="262" width="64" height="8" rx="4" fill="#10B981" />
+              <rect x="310" y="286" width="124" height="20" rx="10" fill="#F8FAFC" stroke="#E5E7EB" />
+              <text x="372" y="299" text-anchor="middle" fill="#374151" font-weight="700" font-size="9.5">Hecho en Argentina</text>
+            </g>
+
+            <!-- Núcleo Central Kinbloom -->
+            <g>
+              <rect x="196" y="136" width="88" height="88" rx="26" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+              <rect x="208" y="148" width="64" height="64" rx="18" fill="#4F46E5" />
+              <path d="M230 166V194" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+              <path d="M235 180L249 166" stroke="#EC4899" stroke-width="6" stroke-linecap="round" />
+              <path d="M235 180L250 194" stroke="#10B981" stroke-width="6" stroke-linecap="round" />
+              <circle cx="252" cy="180" r="4.5" fill="#FFFFFF" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. NUESTROS PROYECTOS (GOOGLE PLAY, GALERÍA INLINE, VIDEO Y RESEÑAS)
+         ====================================================================== -->
+    <section class="section" id="aplicaciones">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" />
+            </svg>
+            Google Play Store
+          </span>
+          <h2 class="section-title">Nuestros proyectos</h2>
+          <p class="section-subtitle">
+            Cada proyecto nace de una idea y crece con el objetivo de ofrecer una experiencia útil, entretenida o diferente.
+          </p>
+        </div>
+
+        <!-- Contenedor renderizado dinámicamente desde window.KINBLOOM_CONFIG -->
+        <div class="projects-stack" id="projectsContainer" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SOBRE KINBLOOM
+         ====================================================================== -->
+    <section class="section" id="sobre-kinbloom">
+      <div class="container">
+        <div class="about-card">
+          <div>
+            <span class="eyebrow">Estudio Independiente</span>
+            <h2 class="section-title">Creamos porque nos gusta crear.</h2>
+            <p class="section-subtitle">
+              Kinbloom es un proyecto independiente nacido de la pasión por desarrollar aplicaciones y experiencias digitales. Nos gusta transformar ideas en productos reales, experimentar, aprender y crear herramientas y juegos que las personas disfruten utilizar.
+            </p>
+
+            <div class="pillars-list">
+              <div class="pillar-box">
+                <div class="pillar-title">Ideas con propósito</div>
+                <div class="pillar-desc">Desde juegos de ingenio hasta herramientas prácticas para todos los días.</div>
+              </div>
+              <div class="pillar-box">
+                <div class="pillar-title">Diseño claro y cercano</div>
+                <div class="pillar-desc">Interfaces limpias, fluidas y fáciles de disfrutar desde el primer toque.</div>
+              </div>
+              <div class="pillar-box">
+                <div class="pillar-title">Evolución constante</div>
+                <div class="pillar-desc">Escuchamos cada comentario para mejorar y dar vida a nuevos proyectos.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ilustración creativa acompañante -->
+          <div>
+            <svg viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="aboutSvgTitle">
+              <title id="aboutSvgTitle">Ilustración del proceso creativo en Kinbloom</title>
+              <rect width="420" height="320" rx="22" fill="#F8FAFC" />
+              <rect x="16" y="16" width="388" height="288" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+
+              <!-- Boceto de idea -> prototipo -> app real -->
+              <!-- Paso 1: Chispa / Idea -->
+              <circle cx="96" cy="116" r="42" fill="#EEF2FF" />
+              <path d="M96 90V98M74 116H82M110 116H118M80 100L86 106M112 100L106 106" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" />
+              <circle cx="96" cy="118" r="13" fill="#4F46E5" />
+              <rect x="64" y="172" width="64" height="10" rx="5" fill="#111827" />
+              <rect x="72" y="188" width="48" height="8" rx="4" fill="#9CA3AF" />
+
+              <!-- Conector 1 -> 2 -->
+              <path d="M148 116H172" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4" />
+
+              <!-- Paso 2: Diseño & Estructura -->
+              <rect x="178" y="76" width="76" height="80" rx="16" fill="#FCE7F3" />
+              <rect x="192" y="92" width="48" height="14" rx="5" fill="#EC4899" />
+              <rect x="192" y="112" width="22" height="28" rx="5" fill="#FFFFFF" />
+              <rect x="218" y="112" width="22" height="28" rx="5" fill="#F9A8D4" />
+              <rect x="184" y="172" width="64" height="10" rx="5" fill="#111827" />
+              <rect x="190" y="188" width="52" height="8" rx="4" fill="#9CA3AF" />
+
+              <!-- Conector 2 -> 3 -->
+              <path d="M262 116H284" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4" />
+
+              <!-- Paso 3: Experiencia publicada -->
+              <rect x="290" y="68" width="76" height="96" rx="18" fill="#D1FAE5" />
+              <rect x="304" y="82" width="48" height="68" rx="10" fill="#FFFFFF" />
+              <circle cx="328" cy="108" r="12" fill="#10B981" />
+              <path d="M323 108L326.5 111.5L333.5 104.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="312" y="128" width="32" height="6" rx="3" fill="#111827" />
+              <rect x="316" y="138" width="24" height="5" rx="2.5" fill="#6EE7B7" />
+              <rect x="296" y="172" width="64" height="10" rx="5" fill="#111827" />
+              <rect x="304" y="188" width="48" height="8" rx="4" fill="#9CA3AF" />
+
+              <!-- Barra inferior de estado creativo -->
+              <rect x="52" y="226" width="316" height="46" rx="12" fill="#F8FAFC" stroke="#E5E7EB" />
+              <circle cx="76" cy="249" r="8" fill="#10B981" />
+              <rect x="94" y="242" width="140" height="7" rx="3.5" fill="#374151" />
+              <rect x="94" y="253" width="96" height="6" rx="3" fill="#9CA3AF" />
+              <rect x="292" y="239" width="62" height="20" rx="10" fill="#EEF2FF" />
+              <text x="323" y="252" text-anchor="middle" fill="#4F46E5" font-weight="700" font-size="10">Kinbloom</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. APOYAR EL PROYECTO / DONACIONES
+         ====================================================================== -->
+    <section class="section" id="apoyar" data-needs="support" style="padding-top: 12px;">
+      <div class="container">
+        <div class="support-banner">
+          <div style="max-width: 640px;">
+            <span class="eyebrow" style="background-color: var(--accent-coral-soft); color: #BE185D;">
+              Aporte voluntario
+            </span>
+            <h2 class="section-title">¿Te gusta lo que hacemos?</h2>
+            <p class="section-subtitle">
+              Cada aplicación requiere tiempo, creatividad y dedicación. Si disfrutás nuestros proyectos y querés ayudarnos a seguir creando, podés colaborar con un aporte voluntario.
+            </p>
+            <div class="support-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span>100 % voluntario · Todas nuestras aplicaciones mantienen sus funciones abiertas sin bloqueos.</span>
+            </div>
+          </div>
+
+          <div style="flex-shrink: 0;">
+            <a id="supportCtaBtn" href="https://cafecito.app/kinbloom" target="_blank" rel="noopener noreferrer" class="btn btn-support">
+              Apoyar a Kinbloom ❤️
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. CONTACTO
+         ====================================================================== -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Hablemos</span>
+          <h2 class="section-title">¿Tenés una idea o querés contactarnos?</h2>
+          <p class="section-subtitle">
+            Nos encanta conocer nuevas ideas, recibir comentarios y escuchar a quienes utilizan nuestras aplicaciones.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Correo electrónico -->
+          <div class="contact-card">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="contact-icon" style="background-color: var(--accent-indigo-soft); color: var(--accent-indigo);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Correo electrónico</div>
+                <a id="contactEmailLink" href="mailto:appskinbloom@gmail.com" class="contact-value">appskinbloom@gmail.com</a>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a id="contactEmailAction" href="mailto:appskinbloom@gmail.com" class="mini-nav-btn">Enviar correo</a>
+              <button type="button" id="copyEmailBtn" class="mini-nav-btn">Copiar email</button>
+            </div>
+          </div>
+
+          <!-- Instagram -->
+          <a id="contactInstagramCard" data-needs="instagram" href="https://instagram.com/kinbloom.app" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="contact-icon" style="background-color: var(--accent-coral-soft); color: var(--accent-coral);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Instagram</div>
+                <div id="contactInstagramHandle" class="contact-value">@kinbloom.app</div>
+              </div>
+            </div>
+            <span style="font-size: 0.85rem; font-weight: 600; color: var(--accent-coral);">
+              Seguir novedades →
+            </span>
+          </a>
+
+          <!-- Google Play Store -->
+          <a id="contactPlayCard" data-needs="play" href="https://play.google.com/store/apps" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="contact-icon" style="background-color: var(--accent-mint-soft); color: var(--accent-mint-dark);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" />
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Catálogo oficial</div>
+                <div class="contact-value">Google Play Store</div>
+              </div>
+            </div>
+            <span style="font-size: 0.85rem; font-weight: 600; color: var(--accent-mint-dark);">
+              Ver aplicaciones →
+            </span>
+          </a>
+        </div>
+
+        <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       6. FOOTER & POLÍTICA DE PRIVACIDAD DESPLEGABLE INLINE
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#inicio" class="brand-link" aria-label="Kinbloom Inicio">
+            <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="18" fill="#4F46E5" />
+              <path d="M22 18V46" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+              <path d="M27 32L41 18" stroke="#EC4899" stroke-width="6" stroke-linecap="round" />
+              <path d="M27 32L42 46" stroke="#10B981" stroke-width="6" stroke-linecap="round" />
+              <circle cx="44" cy="32" r="4.5" fill="#FFFFFF" />
+            </svg>
+            <span>Kinbloom</span>
+          </a>
+          <p class="footer-desc">
+            Estudio independiente dedicado a crear aplicaciones móviles, videojuegos y utilidades digitales con foco en la simplicidad y la buena experiencia.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navegación</div>
+          <nav class="footer-links" aria-label="Enlaces del pie de página">
+            <a href="#inicio" class="footer-link">Inicio</a>
+            <a href="#aplicaciones" class="footer-link">Aplicaciones</a>
+            <a href="#sobre-kinbloom" class="footer-link">Sobre Kinbloom</a>
+            <a href="#apoyar" class="footer-link" data-needs="support">Apoyar</a>
+            <a href="#contacto" class="footer-link">Contacto</a>
+          </nav>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Conectar</div>
+          <div class="footer-links">
+            <a id="footerPlayLink" data-needs="play" href="https://play.google.com/store/apps" target="_blank" rel="noopener noreferrer" class="footer-link">Google Play Store</a>
+            <a id="footerInstagramLink" data-needs="instagram" href="https://instagram.com/kinbloom.app" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+            <a id="footerEmailLink" href="mailto:appskinbloom@gmail.com" class="footer-link">appskinbloom@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Política de privacidad desplegable inline (sin modales) -->
+      <div class="privacy-drawer" id="privacyDrawer">
+        <div class="privacy-drawer-inner">
+          <div class="privacy-box">
+            <h4>Política de Privacidad — Kinbloom</h4>
+            <p>
+              En <strong>Kinbloom</strong> respetamos la privacidad de quienes visitan nuestro sitio web y utilizan nuestras aplicaciones móviles publicadas en Google Play Store.
+            </p>
+            <p>
+              <strong>Sitio web institucional:</strong> Esta página es 100 % estática y no recopila datos personales automáticamente, no utiliza rastreadores invasivos ni almacena cookies publicitarias propias. Si nos escribís por correo electrónico o redes sociales, tus datos se emplean únicamente para responder tu consulta.
+            </p>
+            <p>
+              <strong>Aplicaciones móviles:</strong> Cada aplicación tiene su propia política de privacidad, con el detalle de los datos que usa: <a href="palabiq/privacidad/" style="color: var(--accent-indigo); font-weight: 600;">Política de privacidad de Palabiq</a>. Para cualquier consulta sobre privacidad, podés contactarnos directamente a través de nuestro correo oficial.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p id="copyrightText">© Kinbloom. Todos los derechos reservados.</p>
+        <button
+          type="button"
+          class="privacy-toggle-btn"
+          id="privacyToggleBtn"
+          aria-expanded="false"
+          aria-controls="privacyDrawer"
+        >
+          <span>Política de privacidad</span>
+          <svg id="privacyChevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       LÓGICA VANILLA JS (RENDERIZADO, GALERÍA INLINE, CLIPBOARD Y NAVEGACIÓN)
+       ======================================================================== -->
+  <script>
+    (function () {
+      const cfg = window.KINBLOOM_CONFIG || {};
+
+      /* ----------------------------------------------------------------------
+         2. Renderizado de Proyectos, Galería Inline, Video y Reseñas
+         ---------------------------------------------------------------------- */
+      const projectsContainer = document.getElementById("projectsContainer");
+      const activeShotByProject = {};
+
+      function renderProjects() {
+        if (!projectsContainer || !Array.isArray(cfg.projects)) return;
+
+        const projectsHTML = cfg.projects
+          .map((project) => {
+            if (typeof activeShotByProject[project.id] !== "number") {
+              activeShotByProject[project.id] = 0;
+            }
+            const selectedIdx = activeShotByProject[project.id];
+            const selectedShot = project.screenshots[selectedIdx] || project.screenshots[0];
+
+            // Video / Tráiler o Fallback animado local
+            let trailerMediaHTML = "";
+            if (project.trailer && project.trailer.embedUrl) {
+              trailerMediaHTML = `<iframe src="${project.trailer.embedUrl}" title="Video de ${project.name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            } else if (project.trailer && project.trailer.videoUrl) {
+              trailerMediaHTML = `<video src="${project.trailer.videoUrl}" poster="${project.trailer.poster || ""}" controls playsinline preload="none"></video>`;
+            } else {
+              const gradBg =
+                project.id === "palabiq-amigos"
+                  ? "linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%)"
+                  : "linear-gradient(135deg, #4F46E5 0%, #10B981 100%)";
+              trailerMediaHTML = `
+                <div class="trailer-fallback" style="background: ${gradBg};">
+                  <div class="pulse-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="6 4 20 12 6 20 6 4" />
+                    </svg>
+                  </div>
+                  <span style="color: #FFFFFF; font-weight: 700; font-size: 0.9rem;">Vista previa · ${project.name}</span>
+                  <span style="color: rgba(255,255,255,0.88); font-size: 0.76rem; margin-top: 2px;">Tráiler oficial próximamente</span>
+                </div>
+              `;
+            }
+
+            return `
+              <article class="project-card" id="project-${project.id}">
+                <!-- Cabecera de proyecto + Google Play Store -->
+                <div class="project-top">
+                  <div class="project-identity">
+                    <div class="app-icon-box">
+                      <img src="${project.icon}" alt="Ícono de ${project.name}" width="74" height="74" />
+                    </div>
+                    <div>
+                      <div class="project-badges">
+                        <span class="badge badge-published" style="${project.googlePlayUrl ? "" : "background-color: var(--accent-indigo-soft); color: var(--accent-indigo);"}">
+                          <span class="dot ${project.googlePlayUrl ? "dot-mint" : "dot-indigo"}"></span>
+                          ${project.status}
+                        </span>
+                        <span class="badge badge-category">${project.category}</span>
+                      </div>
+                      <h3 class="project-title">${project.name}</h3>
+                      <p class="project-tagline">${project.tagline}</p>
+                    </div>
+                  </div>
+
+                  <div class="play-action-group">
+                    ${project.rating ? `<div class="play-metrics" aria-label="Estadísticas en Google Play">
+                      <div class="metric-item">
+                        <span class="metric-value">
+                          ${project.rating}
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                          </svg>
+                        </span>
+                        <span class="metric-label">Puntuación</span>
+                      </div>
+                      <div class="metric-divider" aria-hidden="true"></div>
+                      <div class="metric-item">
+                        <span class="metric-value">${project.downloads}</span>
+                        <span class="metric-label">Descargas</span>
+                      </div>
+                    </div>` : ""}
+
+                    ${project.googlePlayUrl ? `<a href="${project.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-play">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" />
+                      </svg>
+                      <span>Disponible en Google Play</span>
+                    </a>` : `<span class="btn btn-play" aria-disabled="true" style="opacity:.72;cursor:default">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" />
+                      </svg>
+                      <span>Muy pronto en Google Play</span></span>`}
+                    <a href="${project.privacyUrl}" class="footer-link" style="min-height:auto">Política de privacidad de ${project.name}</a>
+                  </div>
+                </div>
+
+                <!-- Galería Vertical (9 / 19.5) + Explicación Inline + Video -->
+                <div class="project-media-grid">
+                  <div>
+                    <div class="sub-block-header">
+                      <span class="sub-block-title">Capturas de pantalla</span>
+                      <span class="sub-block-hint">Tocá una pantalla para ampliar abajo</span>
+                    </div>
+
+                    <div class="screenshots-strip" role="group" aria-label="Galería de capturas de ${project.name}">
+                      ${project.screenshots
+                        .map(
+                          (shot, idx) => `
+                        <button
+                          type="button"
+                          class="shot-btn"
+                          data-project="${project.id}"
+                          data-shot-index="${idx}"
+                          aria-pressed="${idx === selectedIdx ? "true" : "false"}"
+                        >
+                          <div class="phone-frame">
+                            <img src="${shot.src}" alt="${shot.title}" loading="lazy" width="540" height="1170" />
+                          </div>
+                          <span class="shot-caption-mini">${shot.shortTitle}</span>
+                        </button>
+                      `
+                        )
+                        .join("")}
+                    </div>
+
+                    <!-- Vista ampliada y explicación detallada INLINE (sin modal ni lightbox) -->
+                    <div class="inline-inspector" id="inspector-${project.id}" aria-live="polite">
+                      <div class="inspector-preview-wrap">
+                        <div class="inspector-phone">
+                          <img src="${selectedShot.src}" alt="${selectedShot.title}" width="540" height="1170" />
+                        </div>
+                      </div>
+                      <div>
+                        <span class="inspector-step">Pantalla ${selectedIdx + 1} de ${project.screenshots.length}</span>
+                        <h4 class="inspector-title">${selectedShot.title}</h4>
+                        <p class="inspector-desc">${selectedShot.description}</p>
+                        <div class="inspector-nav">
+                          <button type="button" class="mini-nav-btn" data-nav-project="${project.id}" data-dir="-1">← Anterior</button>
+                          <button type="button" class="mini-nav-btn" data-nav-project="${project.id}" data-dir="1">Siguiente →</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Video / Tráiler del proyecto -->
+                  <div>
+                    <div class="sub-block-header">
+                      <span class="sub-block-title">Video / Vista previa</span>
+                    </div>
+                    <div class="trailer-card">
+                      <div class="trailer-viewport">
+                        ${trailerMediaHTML}
+                      </div>
+                      <p class="trailer-caption">${project.trailer ? project.trailer.caption : ""}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Comentarios / Reseñas visibles de usuarios -->
+                ${(project.reviews || []).length ? `<div class="reviews-section">
+                  <div class="sub-block-header" style="margin-bottom: 4px;">
+                    <span class="sub-block-title">Comentarios de jugadores</span>
+                    <span style="font-size: 0.78rem; color: var(--text-muted);">Google Play Store</span>
+                  </div>
+                  <div class="reviews-grid">
+                    ${(project.reviews || [])
+                      .map(
+                        (rev) => `
+                      <div class="review-item">
+                        <div class="review-header">
+                          <span class="review-author">${rev.author}</span>
+                          <span class="review-stars" aria-label="${rev.rating} de 5 estrellas">${"★".repeat(rev.rating)}</span>
+                        </div>
+                        <p class="review-text">“${rev.comment}”</p>
+                        <span class="review-meta">${rev.date}</span>
+                      </div>
+                    `
+                      )
+                      .join("")}
+                  </div>
+                </div>` : ""}
+              </article>
+            `;
+          })
+          .join("");
+
+        // Bloque Próximamente
+        const upcoming = cfg.upcoming || {};
+        const upcomingHTML = `
+          <article class="coming-soon-card" aria-label="Próximos lanzamientos">
+            <div>
+              <div class="project-badges">
+                <span class="badge" style="background-color: var(--accent-indigo-soft); color: var(--accent-indigo);">
+                  En laboratorio
+                </span>
+              </div>
+              <h3 class="project-title">${upcoming.title || "Próximamente"}</h3>
+              <p class="project-tagline">${upcoming.description || "Nuevas ideas y aplicaciones están en desarrollo."}</p>
+              <div class="upcoming-tags">
+                ${(upcoming.categories || [])
+                  .map((cat) => `<span class="upcoming-tag">${cat}</span>`)
+                  .join("")}
+              </div>
+            </div>
+            <div style="flex-shrink: 0;">
+              <a href="#contacto" class="btn btn-secondary">Sugerir una idea</a>
+            </div>
+          </article>
+        `;
+
+        projectsContainer.innerHTML = projectsHTML + upcomingHTML;
+      }
+
+      // Delegación de eventos para seleccionar capturas o navegar inline
+      if (projectsContainer) {
+        projectsContainer.addEventListener("click", (event) => {
+          const shotBtn = event.target.closest(".shot-btn");
+          if (shotBtn) {
+            const projectId = shotBtn.getAttribute("data-project");
+            const idx = Number(shotBtn.getAttribute("data-shot-index"));
+            if (projectId && !Number.isNaN(idx)) {
+              activeShotByProject[projectId] = idx;
+              renderProjects();
+            }
+            return;
+          }
+
+          const navBtn = event.target.closest("[data-nav-project]");
+          if (navBtn) {
+            const projectId = navBtn.getAttribute("data-nav-project");
+            const dir = Number(navBtn.getAttribute("data-dir"));
+            const project = (cfg.projects || []).find((p) => p.id === projectId);
+            if (project && project.screenshots.length) {
+              const total = project.screenshots.length;
+              const current = activeShotByProject[projectId] || 0;
+              activeShotByProject[projectId] = (current + dir + total) % total;
+              renderProjects();
+            }
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. Sincronización de Enlaces desde window.KINBLOOM_CONFIG
+         ---------------------------------------------------------------------- */
+      function hydrateConfigLinks() {
+        const studio = cfg.studio || {};
+
+        // Lo que todavía no existe no se muestra.
+        const has = { instagram: !!studio.instagramUrl, play: !!studio.googlePlayDeveloperUrl, support: !!studio.supportUrl };
+        document.querySelectorAll("[data-needs]").forEach((el) => {
+          if (!has[el.getAttribute("data-needs")]) el.hidden = true;
+        });
+
+        const supportBtn = document.getElementById("supportCtaBtn");
+        if (supportBtn) {
+          if (studio.supportUrl) supportBtn.href = studio.supportUrl;
+          if (studio.supportLabel) supportBtn.textContent = studio.supportLabel;
+        }
+
+        const email = studio.email || "";
+        const emailLink = document.getElementById("contactEmailLink");
+        const emailAction = document.getElementById("contactEmailAction");
+        const footerEmail = document.getElementById("footerEmailLink");
+
+        if (emailLink) {
+          emailLink.href = `mailto:${email}`;
+          emailLink.textContent = email;
+        }
+        if (emailAction) emailAction.href = `mailto:${email}`;
+        if (footerEmail) {
+          footerEmail.href = `mailto:${email}`;
+          footerEmail.textContent = email;
+        }
+
+        const igUrl = studio.instagramUrl || "";
+        const igHandle = studio.instagramHandle || "";
+        const igCard = document.getElementById("contactInstagramCard");
+        const igHandleEl = document.getElementById("contactInstagramHandle");
+        const footerIg = document.getElementById("footerInstagramLink");
+
+        if (igCard) igCard.href = igUrl;
+        if (igHandleEl) igHandleEl.textContent = igHandle;
+        if (footerIg) footerIg.href = igUrl;
+
+        const playUrl = studio.googlePlayDeveloperUrl || "";
+        const playCard = document.getElementById("contactPlayCard");
+        const footerPlay = document.getElementById("footerPlayLink");
+        if (playCard) playCard.href = playUrl;
+        if (footerPlay) footerPlay.href = playUrl;
+
+        // Año dinámico en footer
+        const copyEl = document.getElementById("copyrightText");
+        if (copyEl) {
+          const year = new Date().getFullYear();
+          copyEl.textContent = `© ${year} Kinbloom. Todos los derechos reservados.`;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         4. Menú Móvil Hamburguesa
+         ---------------------------------------------------------------------- */
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileNav = document.getElementById("mobileNav");
+      const iconOpen = document.getElementById("iconMenuOpen");
+      const iconClose = document.getElementById("iconMenuClose");
+
+      function setMenuState(open) {
+        if (!menuToggle || !mobileNav) return;
+        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        menuToggle.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+        mobileNav.classList.toggle("is-open", open);
+        if (iconOpen) iconOpen.hidden = open;
+        if (iconClose) iconClose.hidden = !open;
+      }
+
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+          setMenuState(!isOpen);
+        });
+
+        mobileNav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => setMenuState(false));
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+            setMenuState(false);
+            menuToggle.focus();
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         5. Copiar Email al Portapapeles (con fallback seguro sin alert)
+         ---------------------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", () => {
+          const email = (cfg.studio && cfg.studio.email) || "";
+          const tempInput = document.createElement("input");
+          tempInput.value = email;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand("copy");
+            if (copyFeedback) {
+              copyFeedback.textContent = `✓ Correo copiado: ${email}`;
+              setTimeout(() => {
+                copyFeedback.textContent = "";
+              }, 3500);
+            }
+          } catch (err) {
+            if (copyFeedback) {
+              copyFeedback.textContent = `Correo de contacto: ${email}`;
+            }
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         6. Política de Privacidad Desplegable Inline (Sin modales)
+         ---------------------------------------------------------------------- */
+      const privacyToggleBtn = document.getElementById("privacyToggleBtn");
+      const privacyDrawer = document.getElementById("privacyDrawer");
+      const privacyChevron = document.getElementById("privacyChevron");
+
+      if (privacyToggleBtn && privacyDrawer) {
+        privacyToggleBtn.addEventListener("click", () => {
+          const isOpen = privacyToggleBtn.getAttribute("aria-expanded") === "true";
+          const nextState = !isOpen;
+          privacyToggleBtn.setAttribute("aria-expanded", nextState ? "true" : "false");
+          privacyDrawer.classList.toggle("is-open", nextState);
+          if (privacyChevron) {
+            privacyChevron.style.transform = nextState ? "rotate(180deg)" : "rotate(0deg)";
+          }
+        });
+      }
+
+      // Inicialización
+      hydrateConfigLinks();
+      renderProjects();
+    })();
+  </script>
+</body>
+</html>
