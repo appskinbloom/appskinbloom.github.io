@@ -831,6 +831,32 @@
         projectsContainer.innerHTML = projectsHTML + upcomingHTML;
       }
 
+      // Cambia la captura ampliada sin volver a dibujar la tarjeta (el video sigue donde estaba)
+      function showShot(projectId, idx, dir) {
+        const project = (cfg.projects || []).find((p) => p.id === projectId);
+        const inspector = document.getElementById(`inspector-${projectId}`);
+        if (!project || !inspector || !project.screenshots[idx]) return;
+        const shot = project.screenshots[idx];
+        activeShotByProject[projectId] = idx;
+
+        document.querySelectorAll(`#project-${projectId} .shot-btn`).forEach((btn) => {
+          btn.setAttribute("aria-pressed", Number(btn.getAttribute("data-shot-index")) === idx ? "true" : "false");
+        });
+
+        const img = inspector.querySelector(".inspector-phone img");
+        img.src = shot.src;
+        img.alt = shot.title;
+        inspector.querySelector(".inspector-step").textContent = `Pantalla ${idx + 1} de ${project.screenshots.length}`;
+        inspector.querySelector(".inspector-title").textContent = shot.title;
+        inspector.querySelector(".inspector-desc").textContent = shot.description;
+
+        // Reinicia la animación de entrada en la dirección del cambio
+        inspector.style.setProperty("--dir", dir < 0 ? -1 : 1);
+        inspector.classList.remove("is-swapping");
+        void inspector.offsetWidth;
+        inspector.classList.add("is-swapping");
+      }
+
       // Delegación de eventos para seleccionar capturas o navegar inline
       if (projectsContainer) {
         projectsContainer.addEventListener("click", (event) => {
@@ -839,8 +865,8 @@
             const projectId = shotBtn.getAttribute("data-project");
             const idx = Number(shotBtn.getAttribute("data-shot-index"));
             if (projectId && !Number.isNaN(idx)) {
-              activeShotByProject[projectId] = idx;
-              renderProjects();
+              const current = activeShotByProject[projectId] || 0;
+              if (idx !== current) showShot(projectId, idx, idx > current ? 1 : -1);
             }
             return;
           }
@@ -853,8 +879,7 @@
             if (project && project.screenshots.length) {
               const total = project.screenshots.length;
               const current = activeShotByProject[projectId] || 0;
-              activeShotByProject[projectId] = (current + dir + total) % total;
-              renderProjects();
+              showShot(projectId, (current + dir + total) % total, dir);
             }
           }
         });
