@@ -76,7 +76,7 @@
             { src: "assets/palabiq/captura-2.jpg", shortTitle: "Fichas grandes", title: "Fácil de leer desde el primer nivel", description: "Tableros con fichas grandes y colores claros: se juega cómodo con una mano y sin forzar la vista." },
             { src: "assets/palabiq/captura-3.jpg", shortTitle: "9 juegos", title: "Nueve juegos en una sola app", description: "Clásico, Lluvia de letras, Sopa de letras, Palabra secreta, Pop de palabras, Efecto dominó, Escalera, Memoria flash y Torre de sílabas." },
             { src: "assets/palabiq/captura-4.jpg", shortTitle: "Sopa de letras", title: "Buscá las palabras del tema", description: "Cada nivel tiene un tema: encontrá todas sus palabras escondidas entre las letras, sin reloj que apure." },
-            { src: "assets/palabiq/captura-5.jpg", shortTitle: "Pop libre", title: "Burbujas para relajarse", description: "En los niveles de pop libre no hay nada que formar: apretá todas las burbujas, como un pop it de verdad." },
+            { src: "assets/palabiq/captura-5.jpg", shortTitle: "Pop libre", title: "Burbujas para relajarse", description: "En los niveles de pop libre no hay nada que formar: apretá todas las burbujas, como en esos juguetes antiestrés." },
             { src: "assets/palabiq/captura-6.jpg", shortTitle: "Efecto dominó", title: "Encadená palabras", description: "Cada palabra empieza con la última letra de la anterior. La rueda trae las letras de la que sigue, desordenadas." }
           ]
         }
@@ -973,6 +973,58 @@
       // Inicialización
       hydrateConfigLinks();
       renderProjects();
+
+      /* ----------------------------------------------------------------------
+         7. Animaciones: aparición al hacer scroll y header con sombra
+         ---------------------------------------------------------------------- */
+      const header = document.querySelector(".site-header");
+      if (header) {
+        let ticking = false;
+        const updateHeader = () => {
+          header.classList.toggle("is-scrolled", window.scrollY > 8);
+          ticking = false;
+        };
+        window.addEventListener("scroll", () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateHeader);
+          }
+        }, { passive: true });
+        updateHeader();
+      }
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        const groups = [
+          ".section-header", "#projectsContainer", ".about-card",
+          ".pillar-box", ".support-banner", ".contact-card"
+        ];
+        const targets = [];
+        groups.forEach((selector) => {
+          document.querySelectorAll(selector).forEach((el, i) => {
+            if (el.closest("[hidden]")) return;
+            el.classList.add("reveal");
+            el.style.setProperty("--reveal-delay", `${Math.min(i, 4) * 0.08}s`);
+            targets.push(el);
+          });
+        });
+        // Al terminar se sacan las clases para que vuelvan las transiciones de hover.
+        const finish = (el) => {
+          el.classList.remove("reveal", "is-visible");
+          el.style.removeProperty("--reveal-delay");
+        };
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            observer.unobserve(el);
+            el.addEventListener("transitionend", () => finish(el), { once: true });
+            el.classList.add("is-visible");
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+        document.documentElement.classList.add("js-reveal");
+        targets.forEach((el) => observer.observe(el));
+      }
     })();
   </script>
 </body>
