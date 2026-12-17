@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ========================================================================
        CONFIGURACIÓN CENTRAL DE KINBLOOM (EDITABLE EN UN SOLO LUGAR)
@@ -159,6 +160,9 @@
          1. HERO PRINCIPAL
          ====================================================================== -->
     <section class="hero" id="inicio">
+      <div class="hero-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="hero-grid-dots" aria-hidden="true"></div>
+      <div class="hero-spotlight" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div>
           <div class="hero-pills" aria-label="Áreas de creación">
@@ -168,7 +172,7 @@
           </div>
 
           <h1 class="hero-title">
-            Ideas que se convierten en <span>experiencias.</span>
+            Ideas que se convierten en <span class="gradient-word">experiencias.</span>
           </h1>
 
           <p class="hero-description">
@@ -216,8 +220,10 @@
             <rect width="480" height="360" rx="20" fill="url(#bgCardGrad)" />
 
             <!-- Órbitas geométricas sutiles -->
-            <circle cx="240" cy="180" r="138" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 6" />
-            <circle cx="240" cy="180" r="92" stroke="#E0E7FF" stroke-width="2" />
+            <circle class="orbit-dashed" cx="240" cy="180" r="138" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 6" />
+            <circle class="orbit-draw-inner" cx="240" cy="180" r="92" stroke="#C7D2FE" stroke-width="2" />
+            <g class="orbit-satellite"><circle cx="240" cy="42" r="6" fill="#EC4899" /></g>
+            <g class="orbit-satellite-slow"><circle cx="332" cy="180" r="5" fill="#10B981" /></g>
 
             <!-- Nodos flotantes de ecosistemas digitales -->
             <!-- Tarjeta 1: Juego de palabras (Superior izquierda) -->
@@ -277,7 +283,8 @@
             </g>
 
             <!-- Núcleo Central Kinbloom -->
-            <g>
+            <rect class="core-halo" x="196" y="136" width="88" height="88" rx="26" stroke="#6366F1" stroke-width="2" fill="none" />
+            <g class="core-pop">
               <rect x="196" y="136" width="88" height="88" rx="26" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
               <rect x="208" y="148" width="64" height="64" rx="18" fill="#4F46E5" />
               <path d="M230 166V194" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
@@ -289,6 +296,30 @@
         </div>
       </div>
     </section>
+
+    <!-- Cinta con los juegos de Palabiq -->
+    <div class="marquee" aria-label="Juegos de Palabiq">
+      <div class="marquee-track">
+        <span class="marquee-item" style="--c:#4F46E5"><i></i>Clásico</span>
+        <span class="marquee-item" style="--c:#EC4899"><i></i>Lluvia de letras</span>
+        <span class="marquee-item" style="--c:#10B981"><i></i>Sopa de letras</span>
+        <span class="marquee-item" style="--c:#F59E0B"><i></i>Palabra secreta</span>
+        <span class="marquee-item" style="--c:#8B5CF6"><i></i>Pop de palabras</span>
+        <span class="marquee-item" style="--c:#06B6D4"><i></i>Efecto dominó</span>
+        <span class="marquee-item" style="--c:#F43F5E"><i></i>Escalera</span>
+        <span class="marquee-item" style="--c:#22C55E"><i></i>Memoria flash</span>
+        <span class="marquee-item" style="--c:#6366F1"><i></i>Torre de sílabas</span>
+        <span class="marquee-item" style="--c:#4F46E5" aria-hidden="true"><i></i>Clásico</span>
+        <span class="marquee-item" style="--c:#EC4899" aria-hidden="true"><i></i>Lluvia de letras</span>
+        <span class="marquee-item" style="--c:#10B981" aria-hidden="true"><i></i>Sopa de letras</span>
+        <span class="marquee-item" style="--c:#F59E0B" aria-hidden="true"><i></i>Palabra secreta</span>
+        <span class="marquee-item" style="--c:#8B5CF6" aria-hidden="true"><i></i>Pop de palabras</span>
+        <span class="marquee-item" style="--c:#06B6D4" aria-hidden="true"><i></i>Efecto dominó</span>
+        <span class="marquee-item" style="--c:#F43F5E" aria-hidden="true"><i></i>Escalera</span>
+        <span class="marquee-item" style="--c:#22C55E" aria-hidden="true"><i></i>Memoria flash</span>
+        <span class="marquee-item" style="--c:#6366F1" aria-hidden="true"><i></i>Torre de sílabas</span>
+      </div>
+    </div>
 
     <!-- ======================================================================
          2. NUESTROS PROYECTOS (GOOGLE PLAY, GALERÍA INLINE, VIDEO Y RESEÑAS)
@@ -975,25 +1006,69 @@
       renderProjects();
 
       /* ----------------------------------------------------------------------
-         7. Animaciones: aparición al hacer scroll y header con sombra
+         7. Animaciones y efectos
          ---------------------------------------------------------------------- */
-      const header = document.querySelector(".site-header");
-      if (header) {
-        let ticking = false;
-        const updateHeader = () => {
-          header.classList.toggle("is-scrolled", window.scrollY > 8);
-          ticking = false;
-        };
-        window.addEventListener("scroll", () => {
-          if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(updateHeader);
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      // Título del inicio palabra por palabra
+      const heroTitle = document.querySelector(".hero-title");
+      if (heroTitle) {
+        let index = 0;
+        Array.from(heroTitle.childNodes).forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const frag = document.createDocumentFragment();
+            node.textContent.split(/(\s+)/).forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(" "));
+                return;
+              }
+              const word = document.createElement("span");
+              word.className = "word";
+              word.style.setProperty("--i", index++);
+              word.textContent = part;
+              frag.appendChild(word);
+            });
+            heroTitle.replaceChild(frag, node);
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            node.classList.add("word");
+            node.style.setProperty("--i", index++);
           }
-        }, { passive: true });
-        updateHeader();
+        });
       }
 
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Header con sombra y barra de progreso
+      const header = document.querySelector(".site-header");
+      const progress = document.querySelector(".scroll-progress");
+      const cssProgress = window.CSS && CSS.supports("animation-timeline: scroll()");
+      let ticking = false;
+      const onScroll = () => {
+        const y = window.scrollY;
+        if (header) header.classList.toggle("is-scrolled", y > 8);
+        if (progress && !cssProgress) {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          progress.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : 0);
+        }
+        ticking = false;
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(onScroll);
+        }
+      }, { passive: true });
+      onScroll();
+
+      // Pausar los bucles que no están en pantalla
+      if ("IntersectionObserver" in window) {
+        const loopObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => entry.target.classList.toggle("is-offscreen", !entry.isIntersecting));
+        });
+        document.querySelectorAll(".hero, .marquee").forEach((el) => loopObserver.observe(el));
+      }
+
+      // Aparición al llegar con el scroll
       if ("IntersectionObserver" in window && !reduceMotion) {
         const groups = [
           ".section-header", "#projectsContainer", ".about-card",
@@ -1004,7 +1079,7 @@
           document.querySelectorAll(selector).forEach((el, i) => {
             if (el.closest("[hidden]")) return;
             el.classList.add("reveal");
-            el.style.setProperty("--reveal-delay", `${Math.min(i, 4) * 0.08}s`);
+            el.style.setProperty("--reveal-delay", `${Math.min(i, 4) * 0.1}s`);
             targets.push(el);
           });
         });
@@ -1018,13 +1093,86 @@
             if (!entry.isIntersecting) return;
             const el = entry.target;
             observer.unobserve(el);
-            el.addEventListener("transitionend", () => finish(el), { once: true });
+            el.addEventListener("transitionend", (e) => {
+              if (e.target === el && e.propertyName === "opacity") finish(el);
+            });
             el.classList.add("is-visible");
+            el.querySelectorAll(".section-title").forEach((t) => t.classList.add("is-drawn"));
           });
-        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+        }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
         document.documentElement.classList.add("js-reveal");
         targets.forEach((el) => observer.observe(el));
+      } else {
+        document.querySelectorAll(".section-title").forEach((t) => t.classList.add("is-drawn"));
       }
+
+      // Efectos de puntero: solo con mouse y si no se pidió menos movimiento
+      if (finePointer && !reduceMotion) {
+        const hero = document.querySelector(".hero");
+        const visual = document.querySelector(".hero-visual");
+
+        // Luz del inicio
+        if (hero) {
+          hero.addEventListener("pointermove", (e) => {
+            const r = hero.getBoundingClientRect();
+            hero.style.setProperty("--mx", `${e.clientX - r.left}px`);
+            hero.style.setProperty("--my", `${e.clientY - r.top}px`);
+            hero.classList.add("is-pointer");
+          });
+          hero.addEventListener("pointerleave", () => hero.classList.remove("is-pointer"));
+        }
+
+        // Inclinación 3D de la ilustración
+        if (visual) {
+          visual.addEventListener("animationend", (e) => {
+            if (e.target === visual) visual.style.animation = "none";
+          });
+          visual.addEventListener("pointermove", (e) => {
+            const r = visual.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            visual.classList.add("is-tilting");
+            visual.style.transform = `perspective(1000px) rotateY(${(px - 0.5) * 14}deg) rotateX(${(0.5 - py) * 12}deg) scale(1.02)`;
+            visual.style.setProperty("--gx", `${px * 100}%`);
+            visual.style.setProperty("--gy", `${py * 100}%`);
+          });
+          visual.addEventListener("pointerleave", () => {
+            visual.classList.remove("is-tilting");
+            visual.style.transform = "";
+          });
+        }
+
+        // Botones imán
+        document.querySelectorAll(".hero-actions .btn, .btn-support").forEach((btn) => {
+          btn.classList.add("magnetic");
+          btn.addEventListener("pointermove", (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height / 2);
+            btn.style.transform = `translate(${dx * 0.22}px, ${dy * 0.35}px)`;
+          });
+          btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+        });
+
+        // Luz y borde de color que siguen al puntero en las tarjetas
+        const spotSelector = ".project-card, .about-card, .pillar-box, .contact-card, .support-banner";
+        const setupSpot = (el) => el.classList.add("spotlight");
+        document.querySelectorAll(spotSelector).forEach(setupSpot);
+        document.addEventListener("pointermove", (e) => {
+          const card = e.target.closest && e.target.closest(".spotlight");
+          if (!card) return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--sx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--sy", `${e.clientY - r.top}px`);
+        }, { passive: true });
+        // Las tarjetas de proyecto se vuelven a dibujar al cambiar de captura.
+        if (projectsContainer) {
+          new MutationObserver(() => {
+            projectsContainer.querySelectorAll(".project-card").forEach(setupSpot);
+          }).observe(projectsContainer, { childList: true });
+        }
+      }
+
     })();
   </script>
 </body>
