@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kinbloom — Ideas que se convierten en experiencias</title>
-  <meta name="description" content="Kinbloom es un estudio independiente que crea juegos y aplicaciones móviles simples, lindos y en español. Creadores de Palabiq." />
+  <meta name="description" content="Kinbloom es un estudio independiente que crea juegos y aplicaciones móviles simples, lindos y en español. Creadores de Palabiq, 9 juegos de palabras en una app." />
+  <link rel="canonical" href="https://appskinbloom.github.io/" />
   <meta name="theme-color" content="#FBFBFD" />
 
   <!-- Open Graph / Social Media -->
@@ -58,6 +59,7 @@
           category: "Juego de palabras",
           tagline: "9 juegos de palabras en una sola app: uní letras, buscá, adiviná, encadená y relajate. Todo en español.",
           googlePlayUrl: "",
+          pageUrl: "palabiq/",
           privacyUrl: "palabiq/privacidad/",
           icon: "assets/palabiq/icono.png",
           // Puntuación y descargas de Google Play: vacías hasta tener datos reales.
@@ -115,6 +117,7 @@
       <nav class="desktop-nav" aria-label="Navegación principal">
         <a href="#inicio" class="nav-link">Inicio</a>
         <a href="#aplicaciones" class="nav-link">Aplicaciones</a>
+        <a href="palabiq/" class="nav-link">Palabiq</a>
         <a href="#sobre-kinbloom" class="nav-link">Sobre Kinbloom</a>
         <a href="#apoyar" class="nav-link" data-needs="support">Apoyar</a>
         <a href="#contacto" class="nav-link">Contacto</a>
@@ -147,6 +150,7 @@
         <div class="mobile-nav-list">
           <a href="#inicio" class="mobile-nav-link">Inicio</a>
           <a href="#aplicaciones" class="mobile-nav-link">Aplicaciones</a>
+          <a href="palabiq/" class="mobile-nav-link">Palabiq</a>
           <a href="#sobre-kinbloom" class="mobile-nav-link">Sobre Kinbloom</a>
           <a href="#apoyar" class="mobile-nav-link" data-needs="support">Apoyar</a>
           <a href="#contacto" class="mobile-nav-link">Contacto</a>
@@ -561,6 +565,7 @@
           <nav class="footer-links" aria-label="Enlaces del pie de página">
             <a href="#inicio" class="footer-link">Inicio</a>
             <a href="#aplicaciones" class="footer-link">Aplicaciones</a>
+            <a href="palabiq/" class="footer-link">Palabiq: juegos de palabras</a>
             <a href="#sobre-kinbloom" class="footer-link">Sobre Kinbloom</a>
             <a href="#apoyar" class="footer-link" data-needs="support">Apoyar</a>
             <a href="#contacto" class="footer-link">Contacto</a>
@@ -677,7 +682,7 @@
                         </span>
                         <span class="badge badge-category">${project.category}</span>
                       </div>
-                      <h3 class="project-title">${project.name}</h3>
+                      <h3 class="project-title">${project.pageUrl ? `<a href="${project.pageUrl}" style="color:inherit;text-decoration:none">${project.name}</a>` : project.name}</h3>
                       <p class="project-tagline">${project.tagline}</p>
                     </div>
                   </div>
@@ -710,6 +715,7 @@
                         <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" />
                       </svg>
                       <span>Muy pronto en Google Play</span></span>`}
+                    ${project.pageUrl ? `<a href="${project.pageUrl}" class="btn btn-secondary">Conocé ${project.name} y sus 9 juegos →</a>` : ""}
                     <a href="${project.privacyUrl}" class="footer-link" style="min-height:auto">Política de privacidad de ${project.name}</a>
                   </div>
                 </div>

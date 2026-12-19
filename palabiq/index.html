@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palabiq: juegos de palabras en español — sopa de letras, palabra secreta y más</title>
+  <meta name="description" content="Palabiq junta 9 juegos de palabras en español en una sola app para Android: uní letras, sopa de letras, palabra secreta, escalera, cadena de palabras y más. Se juega sin conexión." />
+  <link rel="canonical" href="https://appskinbloom.github.io/palabiq/" />
+  <meta name="theme-color" content="#FBFBFD" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kinbloom" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:url" content="https://appskinbloom.github.io/palabiq/" />
+  <meta property="og:title" content="Palabiq: 9 juegos de palabras en español" />
+  <meta property="og:description" content="Uní letras, buscá, adiviná, encadená y relajate. Nueve juegos de palabras en una sola app, todo en español." />
+  <meta property="og:image" content="https://appskinbloom.github.io/assets/palabiq/compartir.jpg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="../assets/palabiq/icono.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "Palabiq: juegos de palabras",
+        "operatingSystem": "Android",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Juego de palabras",
+        "inLanguage": "es",
+        "description": "Nueve juegos de palabras en español en una sola app: Clásico, Lluvia de letras, Sopa de letras, Palabra secreta, Pop de palabras, Efecto dominó, Escalera, Memoria flash y Torre de sílabas.",
+        "image": "https://appskinbloom.github.io/assets/palabiq/icono.png",
+        "url": "https://appskinbloom.github.io/palabiq/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Organization", "name": "Kinbloom", "url": "https://appskinbloom.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Kinbloom", "item": "https://appskinbloom.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Palabiq", "item": "https://appskinbloom.github.io/palabiq/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "¿Palabiq es gratis?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Se descarga y se juega gratis. Tiene anuncios y compras opcionales de monedas y gemas, y una compra para jugar sin publicidad." } },
+          { "@type": "Question", "name": "¿Se puede jugar sin internet?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Los nueve juegos funcionan sin conexión. Solo los anuncios y las compras necesitan internet." } },
+          { "@type": "Question", "name": "¿Está en español?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, todo: las palabras, los temas y los textos. Usa palabras que usamos todos los días." } },
+          { "@type": "Question", "name": "¿En qué teléfonos funciona?", "acceptedAnswer": { "@type": "Answer", "text": "En teléfonos y tablets Android 8.0 o posterior." } },
+          { "@type": "Question", "name": "¿Cuántos niveles tiene?", "acceptedAnswer": { "@type": "Answer", "text": "Cientos de niveles en cada juego, con una dificultad que sube de a poco." } }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .app-hero { padding: 40px 0 28px; }
+    .app-hero-grid { display: grid; gap: 28px; align-items: center; }
+    .app-hero-id { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .app-hero-id img { width: 72px; height: 72px; border-radius: 18px; box-shadow: var(--shadow-md); }
+    .app-hero h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 14px; }
+    .app-hero h1 span { color: #6A40E8; }
+    .app-hero .lead { font-size: 1.08rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 18px; max-width: 560px; }
+    .check-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
+    .check-list li { display: flex; gap: 10px; align-items: flex-start; color: var(--text-primary); font-weight: 500; }
+    .check-list li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--accent-mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+    .hero-phones { display: flex; justify-content: center; gap: 14px; }
+    .hero-phones .phone-frame { width: min(42vw, 210px); }
+    .hero-phones .phone-frame:nth-child(2) { margin-top: 36px; }
+    .soon-note { font-size: 0.85rem; color: var(--text-muted); margin: 10px 0 0; }
+    .modes-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .mode-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 16px; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; box-shadow: var(--shadow-xs); }
+    .mode-card img { width: 96px; height: auto; border-radius: 12px; border: 1px solid var(--border-light); }
+    .mode-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; margin: 2px 0 6px; }
+    .mode-card p { margin: 0; color: var(--text-secondary); font-size: 0.93rem; line-height: 1.5; }
+    .feature-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .feature { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 18px; }
+    .feature h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; margin: 0 0 6px; }
+    .feature p { margin: 0; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.5; }
+    .video-wrap { max-width: 820px; margin: 0 auto; }
+    .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 10px; }
+    .faq details { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 14px 18px; }
+    .faq summary { cursor: pointer; font-weight: 600; color: var(--text-primary); }
+    .faq details p { margin: 10px 0 2px; color: var(--text-secondary); line-height: 1.55; }
+    .cta-band { text-align: center; background: linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 30px 18px; }
+    .cta-band h2 { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0 0 8px; font-size: clamp(1.4rem, 3.4vw, 1.9rem); }
+    .cta-band p { margin: 0 0 18px; color: var(--text-secondary); }
+    .crumbs { font-size: 0.85rem; color: var(--text-muted); padding-top: 18px; }
+    .crumbs a { color: var(--accent-indigo); text-decoration: none; font-weight: 600; }
+    @media (min-width: 900px) { .app-hero-grid { grid-template-columns: 1.1fr 0.9fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand-link" aria-label="Kinbloom, ir al inicio">
+        <img class="brand-mark" src="../assets/favicon.svg" alt="" width="34" height="34" />
+        <span>Kinbloom</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación de Palabiq">
+        <a href="#juegos" class="nav-link">Juegos</a>
+        <a href="#video" class="nav-link">Video</a>
+        <a href="#preguntas" class="nav-link">Preguntas</a>
+        <a href="../" class="nav-link">Kinbloom</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="crumbs" aria-label="Ubicación"><a href="../">Kinbloom</a> › Palabiq</nav>
+    </div>
+
+    <section class="app-hero">
+      <div class="container app-hero-grid">
+        <div>
+          <div class="app-hero-id">
+            <img src="../assets/palabiq/icono.png" alt="Ícono de Palabiq" width="72" height="72" />
+            <span class="badge badge-category">Juego de palabras · Android</span>
+          </div>
+          <h1>Palabiq: <span>juegos de palabras</span> en español</h1>
+          <p class="lead">
+            Nueve juegos de palabras en una sola app: uní letras para formar palabras, buscá en la sopa de letras, adiviná la
+            palabra secreta, armá cadenas y escaleras de palabras o relajate apretando burbujas.
+          </p>
+          <ul class="check-list">
+            <li>9 juegos distintos, con cientos de niveles cada uno</li>
+            <li>Se juega sin conexión</li>
+            <li>Todo en español, con fichas grandes y fáciles de leer</li>
+          </ul>
+          <span class="btn btn-play" aria-disabled="true" style="opacity:.8;cursor:default">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" /></svg>
+            <span>Muy pronto en Google Play</span>
+          </span>
+          <p class="soon-note">Gratis, con anuncios y compras opcionales.</p>
+        </div>
+        <div class="hero-phones" aria-hidden="true">
+          <div class="phone-frame"><img src="../assets/palabiq/modos/clasico.jpg" alt="" width="480" height="853" /></div>
+          <div class="phone-frame"><img src="../assets/palabiq/modos/sopa.jpg" alt="" width="480" height="853" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="juegos">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">9 juegos en una app</span>
+          <h2 class="section-title">Descubrí los juegos de Palabiq</h2>
+          <p class="section-subtitle">Cada uno pone a prueba algo distinto: el vocabulario, la vista, la memoria o la rapidez.</p>
+        </div>
+        <div class="modes-grid">
+          <article class="mode-card">
+            <img src="../assets/palabiq/modos/clasico.jpg" alt="Clásico de Palabiq: tablero de letras con una palabra formada" width="480" height="853" loading="lazy" />
+            <div><h3>Clásico: uní letras</h3><p>Uní letras vecinas en cualquier dirección y formá palabras. Fichas ×2 y ×3, rayos, candados y metas distintas en cada nivel.</p></div>
+          </article>
+          <article class="mode-card">
+            <img src="../assets/palabiq/modos/lluvia.jpg" alt="Lluvia de letras: fichas que caen" width="480" height="853" loading="lazy" />
+            <div><h3>Lluvia de letras</h3><p>Las fichas caen cada vez más rápido: explotá las letras o los colores que pide cada nivel y sumá combos.</p></div>
+          </article>
+          <article class="mode-card">
+            <img src="../assets/palabiq/modos/sopa.jpg" alt="Sopa de letras con un tema" width="480" height="853" loading="lazy" />
+            <div><h3>Sopa de letras</h3><p>Cada nivel tiene un tema: encontrá todas sus palabras escondidas entre las letras, sin reloj que apure.</p></div>
+          </article>
+          <article class="mode-card">
+            <img src="../assets/palabiq/modos/secreta.jpg" alt="Palabra secreta: adiviná letra por letra" width="480" height="853" loading="lazy" />
+            <div><h3>Palabra secreta</h3><p>Adiviná la palabra escondida letra por letra, con el tema como pista, antes de que se rompa el dirigible.</p></div>
+          </article>
+          <article class="mode-card">
+            <img src="../assets/palabiq/modos/pop.jpg" alt="Pop de palabras: burbujas para apretar" width="480" height="853" loading="lazy" />
+            <div><h3>Pop de palabras</h3><p>Apretá las burbujas en orden para formar palabras. En los niveles de pop libre solo hay que apretarlas, como un juguete antiestrés.</p></div>
+          </article>
+          <article class="mode-card">
+            <img src="../assets/palabiq/modos/domino.jpg" alt="Efecto dominó: cadena de palabras" width="480" height="853" loading="lazy" />
+            <div><h3>Efecto dominó</h3><p>Armá una cadena de palabras: cada una empieza con la última letra de la anterior.</p></div>
+          </article>
+          <article class="mode-card">
+            <img src="../assets/palabiq/modos/escalera.jpg" alt="Escalera de palabras" width="480" height="853" loading="lazy" />
+            <div><h3>Escalera de palabras</h3><p>Llevá la palabra de abajo hasta la de arriba cambiando una sola letra en cada escalón.</p></div>
+          </article>
+          <article class="mode-card">
+            <img src="../assets/palabiq/modos/memoria.jpg" alt="Memoria flash con palabras de un tema" width="480" height="853" loading="lazy" />
+            <div><h3>Memoria flash</h3><p>Mirá 9 palabras de un tema unos segundos. Después se tapan: acordate dónde estaba cada una.</p></div>
+          </article>
+          <article class="mode-card">
+            <img src="../assets/palabiq/modos/torre.jpg" alt="Torre de sílabas" width="480" height="853" loading="lazy" />
+            <div><h3>Torre de sílabas</h3><p>Encastrá las sílabas en la torre y armá todas las palabras del tema antes de que se acabe el tiempo.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Por qué Palabiq</span>
+          <h2 class="section-title">Un juego de palabras para todos los días</h2>
+        </div>
+        <div class="feature-grid">
+          <div class="feature"><h3>Jugá sin internet</h3><p>Los nueve juegos funcionan sin conexión: en el colectivo, de viaje o donde quieras.</p></div>
+          <div class="feature"><h3>Entrená la cabeza</h3><p>Sumá vocabulario, memoria y agilidad mental con partidas cortas y niveles que suben de a poco.</p></div>
+          <div class="feature"><h3>Cómodo de leer</h3><p>Fichas grandes y colores claros: se juega con una mano y sin forzar la vista.</p></div>
+          <div class="feature"><h3>Premios y logros</h3><p>Racha diaria con cofres y monedas, más de 130 logros y personajes para desbloquear.</p></div>
+          <div class="feature"><h3>Ayudas cuando te trabás</h3><p>Pista, agitar, bomba, martillo y más, para seguir avanzando sin frustrarte.</p></div>
+          <div class="feature"><h3>Hecho en Argentina</h3><p>Todo en español, con palabras que usamos todos los días.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="video" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Video</span>
+          <h2 class="section-title">Mirá Palabiq en acción</h2>
+        </div>
+        <div class="video-wrap trailer-card">
+          <div class="trailer-viewport">
+            <iframe src="https://www.youtube-nocookie.com/embed/dkWd2UJWP6s" title="Video de Palabiq" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p class="trailer-caption">Medio minuto de juego: Clásico con rayos y candados, Efecto dominó, Pop de palabras y Pop libre.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 class="section-title">Lo que más nos preguntan</h2>
+        </div>
+        <div class="faq">
+          <details><summary>¿Palabiq es gratis?</summary><p>Sí. Se descarga y se juega gratis. Tiene anuncios y compras opcionales de monedas y gemas, y una compra para jugar sin publicidad.</p></details>
+          <details><summary>¿Se puede jugar sin internet?</summary><p>Sí. Los nueve juegos funcionan sin conexión. Solo los anuncios y las compras necesitan internet.</p></details>
+          <details><summary>¿Está en español?</summary><p>Sí, todo: las palabras, los temas y los textos. Usa palabras que usamos todos los días.</p></details>
+          <details><summary>¿En qué teléfonos funciona?</summary><p>En teléfonos y tablets Android 8.0 o posterior.</p></details>
+          <details><summary>¿Cuántos niveles tiene?</summary><p>Cientos de niveles en cada juego, con una dificultad que sube de a poco.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-band">
+          <h2>Palabiq llega muy pronto a Google Play</h2>
+          <p>¿Querés probarlo antes o contarnos algo? Escribinos a <a href="mailto:appskinbloom@gmail.com">appskinbloom@gmail.com</a>.</p>
+          <a href="../" class="btn btn-secondary">Conocé Kinbloom</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 Kinbloom. Palabiq es un juego de Kinbloom.</p>
+        <nav class="footer-links" aria-label="Enlaces" style="flex-direction: row; gap: 18px; flex-wrap: wrap;">
+          <a href="../" class="footer-link">Kinbloom</a>
+          <a href="privacidad/" class="footer-link">Política de privacidad de Palabiq</a>
+          <a href="mailto:appskinbloom@gmail.com" class="footer-link">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
