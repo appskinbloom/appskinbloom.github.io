@@ -34,7 +34,7 @@
     /**
      * CONFIGURACIÓN CENTRAL DE KINBLOOM
      * Modificá este objeto para actualizar enlaces de Google Play, métricas,
-     * reseñas visibles, videos/tráilers, donaciones y datos de contacto sin tocar
+     * los juegos de cada app, donaciones y datos de contacto sin tocar
      * la estructura HTML.
      */
     window.KINBLOOM_CONFIG = {
@@ -66,22 +66,8 @@
           downloads: "",
           rating: "",
           accentColor: "#6A40E8",
-          trailer: {
-            embedUrl: "https://www.youtube-nocookie.com/embed/dkWd2UJWP6s",
-            videoUrl: "",
-            poster: "",
-            caption: "Medio minuto de juego: Clásico con rayos y candados, Efecto dominó, Pop de palabras y Pop libre."
-          },
-          // Comentarios reales de Google Play, cuando los haya.
-          reviews: [],
-          screenshots: [
-            { src: "assets/palabiq/captura-1.jpg", shortTitle: "Clásico", title: "Uní letras y armá palabras", description: "Uní letras vecinas en cualquier dirección. Fichas ×2 y ×3, rayos, candados y metas distintas en cada nivel." },
-            { src: "assets/palabiq/captura-2.jpg", shortTitle: "Fichas grandes", title: "Fácil de leer desde el primer nivel", description: "Tableros con fichas grandes y colores claros: se juega cómodo con una mano y sin forzar la vista." },
-            { src: "assets/palabiq/captura-3.jpg", shortTitle: "9 juegos", title: "Nueve juegos en una sola app", description: "Clásico, Lluvia de letras, Sopa de letras, Palabra secreta, Pop de palabras, Efecto dominó, Escalera, Memoria flash y Torre de sílabas." },
-            { src: "assets/palabiq/captura-4.jpg", shortTitle: "Sopa de letras", title: "Buscá las palabras del tema", description: "Cada nivel tiene un tema: encontrá todas sus palabras escondidas entre las letras, sin reloj que apure." },
-            { src: "assets/palabiq/captura-5.jpg", shortTitle: "Pop libre", title: "Burbujas para relajarse", description: "En los niveles de pop libre no hay nada que formar: apretá todas las burbujas, como en esos juguetes antiestrés." },
-            { src: "assets/palabiq/captura-6.jpg", shortTitle: "Efecto dominó", title: "Encadená palabras", description: "Cada palabra empieza con la última letra de la anterior. La rueda trae las letras de la que sigue, desordenadas." }
-          ]
+          // Los juegos que se nombran en la tarjeta (la galería y el video están en la página de la app).
+          games: ["Clásico", "Lluvia de letras", "Sopa de letras", "Palabra secreta", "Pop de palabras", "Efecto dominó", "Escalera", "Memoria flash", "Torre de sílabas"]
         }
       ],
       upcoming: {
@@ -326,7 +312,7 @@
     </div>
 
     <!-- ======================================================================
-         2. NUESTROS PROYECTOS (GOOGLE PLAY, GALERÍA INLINE, VIDEO Y RESEÑAS)
+         2. NUESTROS PROYECTOS (TARJETA RESUMIDA DE CADA APP)
          ====================================================================== -->
     <section class="section" id="aplicaciones">
       <div class="container">
@@ -619,195 +605,52 @@
   </footer>
 
   <!-- ========================================================================
-       LÓGICA VANILLA JS (RENDERIZADO, GALERÍA INLINE, CLIPBOARD Y NAVEGACIÓN)
+       LÓGICA VANILLA JS (RENDERIZADO, CLIPBOARD Y NAVEGACIÓN)
        ======================================================================== -->
   <script>
     (function () {
       const cfg = window.KINBLOOM_CONFIG || {};
 
       /* ----------------------------------------------------------------------
-         2. Renderizado de Proyectos, Galería Inline, Video y Reseñas
+         2. Proyectos: tarjeta resumida que lleva a la página de cada app
          ---------------------------------------------------------------------- */
       const projectsContainer = document.getElementById("projectsContainer");
-      const activeShotByProject = {};
+      const playIcon = `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" /></svg>`;
 
       function renderProjects() {
         if (!projectsContainer || !Array.isArray(cfg.projects)) return;
 
         const projectsHTML = cfg.projects
-          .map((project) => {
-            if (typeof activeShotByProject[project.id] !== "number") {
-              activeShotByProject[project.id] = 0;
-            }
-            const selectedIdx = activeShotByProject[project.id];
-            const selectedShot = project.screenshots[selectedIdx] || project.screenshots[0];
-
-            // Video / Tráiler o Fallback animado local
-            let trailerMediaHTML = "";
-            if (project.trailer && project.trailer.embedUrl) {
-              trailerMediaHTML = `<iframe src="${project.trailer.embedUrl}" title="Video de ${project.name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-            } else if (project.trailer && project.trailer.videoUrl) {
-              trailerMediaHTML = `<video src="${project.trailer.videoUrl}" poster="${project.trailer.poster || ""}" controls playsinline preload="none"></video>`;
-            } else {
-              const gradBg =
-                project.id === "palabiq-amigos"
-                  ? "linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%)"
-                  : "linear-gradient(135deg, #4F46E5 0%, #10B981 100%)";
-              trailerMediaHTML = `
-                <div class="trailer-fallback" style="background: ${gradBg};">
-                  <div class="pulse-badge" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                      <polygon points="6 4 20 12 6 20 6 4" />
-                    </svg>
-                  </div>
-                  <span style="color: #FFFFFF; font-weight: 700; font-size: 0.9rem;">Vista previa · ${project.name}</span>
-                  <span style="color: rgba(255,255,255,0.88); font-size: 0.76rem; margin-top: 2px;">Tráiler oficial próximamente</span>
-                </div>
-              `;
-            }
-
-            return `
-              <article class="project-card" id="project-${project.id}">
-                <!-- Cabecera de proyecto + Google Play Store -->
-                <div class="project-top">
-                  <div class="project-identity">
-                    <div class="app-icon-box">
-                      <img src="${project.icon}" alt="Ícono de ${project.name}" width="74" height="74" />
-                    </div>
-                    <div>
-                      <div class="project-badges">
-                        <span class="badge badge-published" style="${project.googlePlayUrl ? "" : "background-color: var(--accent-indigo-soft); color: var(--accent-indigo);"}">
-                          <span class="dot ${project.googlePlayUrl ? "dot-mint" : "dot-indigo"}"></span>
-                          ${project.status}
-                        </span>
-                        <span class="badge badge-category">${project.category}</span>
-                      </div>
-                      <h3 class="project-title">${project.pageUrl ? `<a href="${project.pageUrl}" style="color:inherit;text-decoration:none">${project.name}</a>` : project.name}</h3>
-                      <p class="project-tagline">${project.tagline}</p>
-                    </div>
-                  </div>
-
-                  <div class="play-action-group">
-                    ${project.rating ? `<div class="play-metrics" aria-label="Estadísticas en Google Play">
-                      <div class="metric-item">
-                        <span class="metric-value">
-                          ${project.rating}
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true">
-                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                          </svg>
-                        </span>
-                        <span class="metric-label">Puntuación</span>
-                      </div>
-                      <div class="metric-divider" aria-hidden="true"></div>
-                      <div class="metric-item">
-                        <span class="metric-value">${project.downloads}</span>
-                        <span class="metric-label">Descargas</span>
-                      </div>
-                    </div>` : ""}
-
-                    ${project.googlePlayUrl ? `<a href="${project.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-play">
-                      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" />
-                      </svg>
-                      <span>Disponible en Google Play</span>
-                    </a>` : `<span class="btn btn-play" aria-disabled="true" style="opacity:.72;cursor:default">
-                      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" />
-                      </svg>
-                      <span>Muy pronto en Google Play</span></span>`}
-                    ${project.pageUrl ? `<a href="${project.pageUrl}" class="btn btn-secondary">Conocé ${project.name} y sus 9 juegos →</a>` : ""}
-                    <a href="${project.privacyUrl}" class="footer-link" style="min-height:auto">Política de privacidad de ${project.name}</a>
-                  </div>
-                </div>
-
-                <!-- Galería Vertical (9 / 19.5) + Explicación Inline + Video -->
-                <div class="project-media-grid">
+          .map((project) => `
+              <article class="project-card project-summary" id="project-${project.id}" style="--accent:${project.accentColor || "var(--accent-indigo)"}">
+                <div class="project-identity">
+                  <a class="app-icon-box" href="${project.pageUrl || project.privacyUrl}" tabindex="-1" aria-hidden="true">
+                    <img src="${project.icon}" alt="" width="74" height="74" />
+                  </a>
                   <div>
-                    <div class="sub-block-header">
-                      <span class="sub-block-title">Capturas de pantalla</span>
-                      <span class="sub-block-hint">Tocá una pantalla para ampliar abajo</span>
+                    <div class="project-badges">
+                      <span class="badge badge-published" style="${project.googlePlayUrl ? "" : "background-color: var(--accent-indigo-soft); color: var(--accent-indigo);"}">
+                        <span class="dot ${project.googlePlayUrl ? "dot-mint" : "dot-indigo"}"></span>
+                        ${project.status}
+                      </span>
+                      <span class="badge badge-category">${project.category}</span>
+                      ${project.rating ? `<span class="badge badge-category">${project.rating} ★ · ${project.downloads} descargas</span>` : ""}
                     </div>
-
-                    <div class="screenshots-strip" role="group" aria-label="Galería de capturas de ${project.name}">
-                      ${project.screenshots
-                        .map(
-                          (shot, idx) => `
-                        <button
-                          type="button"
-                          class="shot-btn"
-                          data-project="${project.id}"
-                          data-shot-index="${idx}"
-                          aria-pressed="${idx === selectedIdx ? "true" : "false"}"
-                        >
-                          <div class="phone-frame">
-                            <img src="${shot.src}" alt="${shot.title}" loading="lazy" width="540" height="1170" />
-                          </div>
-                          <span class="shot-caption-mini">${shot.shortTitle}</span>
-                        </button>
-                      `
-                        )
-                        .join("")}
-                    </div>
-
-                    <!-- Vista ampliada y explicación detallada INLINE (sin modal ni lightbox) -->
-                    <div class="inline-inspector" id="inspector-${project.id}" aria-live="polite">
-                      <div class="inspector-preview-wrap">
-                        <div class="inspector-phone">
-                          <img src="${selectedShot.src}" alt="${selectedShot.title}" width="540" height="1170" />
-                        </div>
-                      </div>
-                      <div>
-                        <span class="inspector-step">Pantalla ${selectedIdx + 1} de ${project.screenshots.length}</span>
-                        <h4 class="inspector-title">${selectedShot.title}</h4>
-                        <p class="inspector-desc">${selectedShot.description}</p>
-                        <div class="inspector-nav">
-                          <button type="button" class="mini-nav-btn" data-nav-project="${project.id}" data-dir="-1">← Anterior</button>
-                          <button type="button" class="mini-nav-btn" data-nav-project="${project.id}" data-dir="1">Siguiente →</button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Video / Tráiler del proyecto -->
-                  <div>
-                    <div class="sub-block-header">
-                      <span class="sub-block-title">Video / Vista previa</span>
-                    </div>
-                    <div class="trailer-card">
-                      <div class="trailer-viewport">
-                        ${trailerMediaHTML}
-                      </div>
-                      <p class="trailer-caption">${project.trailer ? project.trailer.caption : ""}</p>
-                    </div>
+                    <h3 class="project-title">${project.pageUrl ? `<a href="${project.pageUrl}" style="color:inherit;text-decoration:none">${project.name}</a>` : project.name}</h3>
+                    <p class="project-tagline">${project.tagline}</p>
+                    ${(project.games || []).length ? `<ul class="project-games" aria-label="Juegos de ${project.name}">${project.games.map((g) => `<li>${g}</li>`).join("")}</ul>` : ""}
                   </div>
                 </div>
-
-                <!-- Comentarios / Reseñas visibles de usuarios -->
-                ${(project.reviews || []).length ? `<div class="reviews-section">
-                  <div class="sub-block-header" style="margin-bottom: 4px;">
-                    <span class="sub-block-title">Comentarios de jugadores</span>
-                    <span style="font-size: 0.78rem; color: var(--text-muted);">Google Play Store</span>
-                  </div>
-                  <div class="reviews-grid">
-                    ${(project.reviews || [])
-                      .map(
-                        (rev) => `
-                      <div class="review-item">
-                        <div class="review-header">
-                          <span class="review-author">${rev.author}</span>
-                          <span class="review-stars" aria-label="${rev.rating} de 5 estrellas">${"★".repeat(rev.rating)}</span>
-                        </div>
-                        <p class="review-text">“${rev.comment}”</p>
-                        <span class="review-meta">${rev.date}</span>
-                      </div>
-                    `
-                      )
-                      .join("")}
-                  </div>
-                </div>` : ""}
+                <div class="project-cta">
+                  ${project.pageUrl ? `<a href="${project.pageUrl}" class="btn btn-discover">
+                    <span>Conocé ${project.name} y sus ${(project.games || []).length || ""} juegos</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                  </a>` : ""}
+                  ${project.googlePlayUrl ? `<a href="${project.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-play">${playIcon}<span>Disponible en Google Play</span></a>` : ""}
+                  <a href="${project.privacyUrl}" class="footer-link" style="min-height:auto">Política de privacidad de ${project.name}</a>
+                </div>
               </article>
-            `;
-          })
+            `)
           .join("");
 
         // Bloque Próximamente
@@ -835,60 +678,6 @@
         `;
 
         projectsContainer.innerHTML = projectsHTML + upcomingHTML;
-      }
-
-      // Cambia la captura ampliada sin volver a dibujar la tarjeta (el video sigue donde estaba)
-      function showShot(projectId, idx, dir) {
-        const project = (cfg.projects || []).find((p) => p.id === projectId);
-        const inspector = document.getElementById(`inspector-${projectId}`);
-        if (!project || !inspector || !project.screenshots[idx]) return;
-        const shot = project.screenshots[idx];
-        activeShotByProject[projectId] = idx;
-
-        document.querySelectorAll(`#project-${projectId} .shot-btn`).forEach((btn) => {
-          btn.setAttribute("aria-pressed", Number(btn.getAttribute("data-shot-index")) === idx ? "true" : "false");
-        });
-
-        const img = inspector.querySelector(".inspector-phone img");
-        img.src = shot.src;
-        img.alt = shot.title;
-        inspector.querySelector(".inspector-step").textContent = `Pantalla ${idx + 1} de ${project.screenshots.length}`;
-        inspector.querySelector(".inspector-title").textContent = shot.title;
-        inspector.querySelector(".inspector-desc").textContent = shot.description;
-
-        // Reinicia la animación de entrada en la dirección del cambio
-        inspector.style.setProperty("--dir", dir < 0 ? -1 : 1);
-        inspector.classList.remove("is-swapping");
-        void inspector.offsetWidth;
-        inspector.classList.add("is-swapping");
-      }
-
-      // Delegación de eventos para seleccionar capturas o navegar inline
-      if (projectsContainer) {
-        projectsContainer.addEventListener("click", (event) => {
-          const shotBtn = event.target.closest(".shot-btn");
-          if (shotBtn) {
-            const projectId = shotBtn.getAttribute("data-project");
-            const idx = Number(shotBtn.getAttribute("data-shot-index"));
-            if (projectId && !Number.isNaN(idx)) {
-              const current = activeShotByProject[projectId] || 0;
-              if (idx !== current) showShot(projectId, idx, idx > current ? 1 : -1);
-            }
-            return;
-          }
-
-          const navBtn = event.target.closest("[data-nav-project]");
-          if (navBtn) {
-            const projectId = navBtn.getAttribute("data-nav-project");
-            const dir = Number(navBtn.getAttribute("data-dir"));
-            const project = (cfg.projects || []).find((p) => p.id === projectId);
-            if (project && project.screenshots.length) {
-              const total = project.screenshots.length;
-              const current = activeShotByProject[projectId] || 0;
-              showShot(projectId, (current + dir + total) % total, dir);
-            }
-          }
-        });
       }
 
       /* ----------------------------------------------------------------------
@@ -1196,12 +985,6 @@
           card.style.setProperty("--sx", `${e.clientX - r.left}px`);
           card.style.setProperty("--sy", `${e.clientY - r.top}px`);
         }, { passive: true });
-        // Las tarjetas de proyecto se vuelven a dibujar al cambiar de captura.
-        if (projectsContainer) {
-          new MutationObserver(() => {
-            projectsContainer.querySelectorAll(".project-card").forEach(setupSpot);
-          }).observe(projectsContainer, { childList: true });
-        }
       }
 
     })();

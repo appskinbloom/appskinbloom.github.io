@@ -551,21 +551,6 @@ img, svg {
 }
 
 /* Cabecera del proyecto */
-.project-top {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid var(--border-light);
-}
-
-@media (min-width: 860px) {
-  .project-top {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
 
 .project-identity {
   display: flex;
@@ -639,243 +624,86 @@ img, svg {
   max-width: 600px;
 }
 
-/* Bloque de métricas Google Play + Botón */
-.play-action-group {
+/* Tarjeta resumida: la galería y el video están en la página de cada app */
+.project-summary {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  align-items: stretch;
+  gap: 22px;
 }
 
-@media (min-width: 540px) {
-  .play-action-group {
+@media (min-width: 900px) {
+  .project-summary {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
   }
 }
 
-@media (min-width: 860px) {
-  .play-action-group {
-    flex-direction: column;
+.project-games {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 620px;
+}
+
+.project-games li {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent, var(--accent-indigo));
+  background-color: color-mix(in srgb, var(--accent, var(--accent-indigo)) 9%, transparent);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.project-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 900px) {
+  .project-cta {
     align-items: flex-end;
   }
 }
 
-.play-metrics {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  background-color: var(--bg-subtle);
-  padding: 8px 14px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-light);
-}
-
-.metric-item {
-  display: flex;
-  flex-direction: column;
-}
-
-.metric-value {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 800;
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.metric-label {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.metric-divider {
-  width: 1px;
-  height: 24px;
-  background-color: var(--border-light);
-}
-
-/* Cuerpo del proyecto: Galería Vertical 9/19.5 + Video/Tráiler */
-.project-media-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  padding-top: 22px;
-}
-
-@media (min-width: 960px) {
-  .project-media-grid {
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: 28px;
-    align-items: start;
-  }
-}
-
-.sub-block-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.sub-block-title {
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.sub-block-hint {
-  font-size: 0.78rem;
-  color: var(--accent-indigo);
-  font-weight: 600;
-}
-
-/* Tira de capturas vertical móvil (9 / 19.5) */
-.screenshots-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.btn-discover {
+  position: relative;
+  justify-content: center;
   gap: 10px;
-}
-
-@media (min-width: 640px) {
-  .screenshots-strip {
-    gap: 14px;
-  }
-}
-
-.shot-btn {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  padding: 4px;
-  background-color: var(--bg-subtle);
-  border: 2px solid transparent;
-  border-radius: 18px;
-  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
-  text-align: left;
-}
-
-.shot-btn:hover {
-  transform: translateY(-2px);
-  border-color: rgba(79, 70, 229, 0.35);
-}
-
-.shot-btn[aria-pressed="true"] {
-  border-color: var(--accent-indigo);
-  background-color: var(--accent-indigo-soft);
-  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.14);
-}
-
-.phone-frame {
-  width: 100%;
-  aspect-ratio: 9 / 19.5;
-  border-radius: 14px;
+  text-align: center;
   overflow: hidden;
-  background-color: #FFFFFF;
-  border: 1px solid rgba(17, 24, 39, 0.08);
-  position: relative;
+  min-height: 56px;
+  padding: 14px 26px;
+  font-size: 1.02rem;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #4C2BD9 0%, var(--accent, #6A40E8) 50%, #3B82F6 100%);
+  box-shadow: 0 14px 30px -10px color-mix(in srgb, var(--accent, #6A40E8) 70%, transparent);
 }
 
-.phone-frame img, .inspector-phone img, .app-icon-box img {
+.btn-discover svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-discover:hover {
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 38px -12px color-mix(in srgb, var(--accent, #6A40E8) 80%, transparent);
+}
+
+.btn-discover:hover svg {
+  transform: translateX(4px);
+}
+
+.app-icon-box img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.shot-caption-mini {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  padding: 7px 4px 3px;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Panel Inline Ampliado (debajo de la tira, sin modal ni lightbox) */
-.inline-inspector {
-  margin-top: 14px;
-  background-color: var(--bg-page);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 14px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  align-items: center;
-  transition: opacity var(--transition-base);
-}
-
-@media (min-width: 560px) {
-  .inline-inspector {
-    grid-template-columns: 155px 1fr;
-    padding: 18px;
-    gap: 20px;
-  }
-}
-
-.inspector-preview-wrap {
-  width: 140px;
-  margin-inline: auto;
-}
-
-@media (min-width: 560px) {
-  .inspector-preview-wrap {
-    width: 100%;
-  }
-}
-
-.inspector-phone {
-  width: 100%;
-  aspect-ratio: 9 / 19.5;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 2px solid #1F2937;
-  box-shadow: var(--shadow-md);
-  background: #FFFFFF;
-}
-
-.inspector-step {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--accent-indigo);
-  background: var(--accent-indigo-soft);
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 8px;
-}
-
-.inspector-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 6px;
-}
-
-.inspector-desc {
-  font-size: 0.9375rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 12px;
-}
-
-.inspector-nav {
-  display: flex;
-  gap: 8px;
 }
 
 .mini-nav-btn {
@@ -895,7 +723,7 @@ img, svg {
   color: var(--accent-indigo);
 }
 
-/* Bloque Video / Tráiler por proyecto */
+/* Video de cada app (en su página) */
 .trailer-card {
   background-color: var(--bg-page);
   border: 1px solid var(--border-light);
@@ -922,114 +750,11 @@ img, svg {
   display: block;
 }
 
-/* Vista previa animada local (fallback cuando embedUrl y videoUrl están vacíos) */
-.trailer-fallback {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 16px;
-  position: relative;
-  overflow: hidden;
-}
-
-@keyframes pulseRing {
-  0% { transform: scale(0.95); opacity: 0.7; }
-  70% { transform: scale(1.22); opacity: 0; }
-  100% { transform: scale(1.22); opacity: 0; }
-}
-
-.pulse-badge {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
-  color: var(--accent-indigo);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
-  margin-bottom: 10px;
-}
-
-.pulse-badge::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2px solid #FFFFFF;
-  animation: pulseRing 2.2s infinite;
-}
-
 .trailer-caption {
   margin-top: 10px;
   font-size: 0.8125rem;
   color: var(--text-secondary);
   line-height: 1.45;
-}
-
-/* Bloque de Comentarios / Reseñas visibles de Google Play */
-.reviews-section {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-light);
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-@media (min-width: 720px) {
-  .reviews-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.review-item {
-  background-color: var(--bg-page);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.review-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.review-author {
-  font-weight: 700;
-  font-size: 0.875rem;
-  color: var(--text-primary);
-}
-
-.review-stars {
-  color: #F59E0B;
-  font-size: 0.85rem;
-  letter-spacing: 1px;
-}
-
-.review-text {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
-}
-
-.review-meta {
-  font-size: 0.72rem;
-  color: var(--text-muted);
 }
 
 /* Tarjeta Próximamente */
@@ -1969,51 +1694,3 @@ img, svg {
   .hero-aurora, .marquee-track { animation: none; }
 }
 
-/* --- Cambio de captura en la vista ampliada --- */
-.inline-inspector {
-  overflow: hidden;
-}
-
-.inline-inspector.is-swapping .inspector-phone {
-  animation: phoneSwap 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes phoneSwap {
-  from {
-    opacity: 0;
-    transform: perspective(900px) translateX(calc(var(--dir, 1) * 44px)) rotateY(calc(var(--dir, 1) * -28deg)) scale(0.9);
-    filter: blur(6px);
-  }
-  60% { filter: blur(0); }
-  to { opacity: 1; transform: none; filter: blur(0); }
-}
-
-.inline-inspector.is-swapping .inspector-step,
-.inline-inspector.is-swapping .inspector-title,
-.inline-inspector.is-swapping .inspector-desc {
-  animation: textSwap 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.inline-inspector.is-swapping .inspector-step { animation-name: stepPop; animation-delay: 0.05s; }
-.inline-inspector.is-swapping .inspector-title { animation-delay: 0.12s; }
-.inline-inspector.is-swapping .inspector-desc { animation-delay: 0.2s; }
-
-@keyframes textSwap {
-  from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 28px)); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
-}
-
-@keyframes stepPop {
-  0% { opacity: 0; transform: scale(0.6); }
-  60% { opacity: 1; transform: scale(1.12); }
-  100% { opacity: 1; transform: none; }
-}
-
-.shot-btn[aria-pressed="true"] .phone-frame {
-  animation: thumbPop 0.5s cubic-bezier(0.34, 1.7, 0.64, 1);
-}
-
-@keyframes thumbPop {
-  0% { transform: scale(0.94); }
-  100% { transform: none; }
-}
