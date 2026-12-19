@@ -64,40 +64,77 @@
   </script>
 
   <style>
-    .app-hero { padding: 40px 0 28px; }
-    .app-hero-grid { display: grid; gap: 28px; align-items: center; }
-    .app-hero-id { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-    .app-hero-id img { width: 72px; height: 72px; border-radius: 18px; box-shadow: var(--shadow-md); }
-    .app-hero h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 14px; }
-    .app-hero h1 span { color: #6A40E8; }
-    .app-hero .lead { font-size: 1.08rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 18px; max-width: 560px; }
-    .check-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
-    .check-list li { display: flex; gap: 10px; align-items: flex-start; color: var(--text-primary); font-weight: 500; }
-    .check-list li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--accent-mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat; }
-    .hero-phones { display: flex; justify-content: center; gap: 14px; }
-    .hero-phones .phone-frame { width: min(42vw, 210px); }
-    .hero-phones .phone-frame:nth-child(2) { margin-top: 36px; }
-    .soon-note { font-size: 0.85rem; color: var(--text-muted); margin: 10px 0 0; }
-    .modes-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-    .mode-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 16px; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; box-shadow: var(--shadow-xs); }
+    .crumbs { font-size: 0.85rem; color: rgba(255,255,255,0.8); padding-top: 14px; }
+    .crumbs a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
+
+    /* Portada de color, como el juego */
+    .pq-hero { position: relative; overflow: hidden; color: #FFFFFF; background:
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.22) 0, transparent 38%),
+      radial-gradient(circle at 10% 90%, rgba(56,189,248,0.45) 0, transparent 45%),
+      linear-gradient(160deg, #4C2BD9 0%, #6A40E8 45%, #3B82F6 100%); }
+    .pq-hero-grid { display: grid; gap: 24px; align-items: center; padding: 18px 0 40px; position: relative; }
+    .pq-logo { display: flex; align-items: center; gap: 14px; margin: 8px 0 12px; }
+    .pq-logo img { width: 68px; height: 68px; border-radius: 18px; box-shadow: 0 10px 24px rgba(20,10,80,0.35); }
+    .pq-hero h1 { margin: 0; line-height: 1.05; }
+    .pq-hero h1 .name { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 9vw, 4.6rem); letter-spacing: -0.02em; text-shadow: 0 4px 0 rgba(30,15,110,0.35); }
+    .pq-hero h1 .sub { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: clamp(1.25rem, 3.4vw, 1.7rem); margin-top: 10px; color: #FDE68A; }
+    .pq-hero .lead { font-size: 1.05rem; line-height: 1.6; color: rgba(255,255,255,0.92); margin: 14px 0 18px; max-width: 540px; }
+    .pq-checks { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; }
+    .pq-checks li { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 1.02rem; }
+    .pq-checks li::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #22C55E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 13px no-repeat; box-shadow: 0 0 0 3px rgba(255,255,255,0.25); }
+    .pq-play { display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: #1F1147; font-weight: 700; border-radius: 9999px; padding: 14px 24px; box-shadow: 0 12px 28px rgba(20,10,80,0.3); }
+    .pq-play svg { color: #22C55E; }
+    .pq-note { font-size: 0.85rem; color: rgba(255,255,255,0.78); margin: 12px 0 0; }
+    .pq-phone-wrap { position: relative; display: flex; justify-content: center; }
+    .pq-phone { width: min(64vw, 270px); border-radius: 34px; border: 7px solid #120A33; background: #120A33; box-shadow: 0 30px 60px rgba(15,5,60,0.45); transform: rotate(4deg); overflow: hidden; }
+    .pq-phone img { display: block; width: 100%; height: auto; border-radius: 26px; }
+    .pq-tile { position: absolute; width: 52px; height: 52px; border-radius: 12px; background: #FFF7E6; color: #5B3A12; font: 800 1.5rem 'Plus Jakarta Sans', sans-serif; display: grid; place-items: center; box-shadow: 0 6px 0 #E5C79A, 0 14px 22px rgba(15,5,60,0.3); }
+    .pq-tile.t1 { top: 6%; left: 4%; transform: rotate(-14deg); }
+    .pq-tile.t2 { top: 42%; right: 2%; transform: rotate(12deg); }
+    .pq-tile.t3 { bottom: 6%; left: 10%; transform: rotate(8deg); width: 44px; height: 44px; font-size: 1.25rem; }
+
+    /* Los 9 juegos como íconos */
+    .pq-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 10px; max-width: 900px; margin: 0 auto; }
+    .pq-mode { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; text-decoration: none; color: var(--text-primary); font-weight: 600; font-size: 0.92rem; line-height: 1.25; }
+    .pq-mode .ic { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; color: #FFFFFF; background: var(--c); box-shadow: 0 8px 18px -6px var(--c); transition: transform var(--transition-base); }
+    .pq-mode .ic svg { width: 30px; height: 30px; }
+    .pq-mode:hover .ic { transform: translateY(-3px); }
+
+    /* Bloques destacados */
+    .pq-highlights { display: grid; gap: 16px; }
+    .pq-hl { display: flex; gap: 16px; align-items: flex-start; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-xs); }
+    .pq-hl .ic { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--soft); color: var(--c); }
+    .pq-hl .ic svg { width: 28px; height: 28px; }
+    .pq-hl h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.12rem; margin: 2px 0 6px; }
+    .pq-hl p { margin: 0; color: var(--text-secondary); line-height: 1.55; }
+
+    .modes-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .mode-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 16px; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; box-shadow: var(--shadow-xs); scroll-margin-top: calc(var(--header-height) + 16px); }
     .mode-card img { width: 96px; height: auto; border-radius: 12px; border: 1px solid var(--border-light); }
     .mode-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; margin: 2px 0 6px; }
     .mode-card p { margin: 0; color: var(--text-secondary); font-size: 0.93rem; line-height: 1.5; }
-    .feature-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-    .feature { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 18px; }
-    .feature h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; margin: 0 0 6px; }
-    .feature p { margin: 0; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.5; }
     .video-wrap { max-width: 820px; margin: 0 auto; }
     .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 10px; }
     .faq details { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 14px 18px; }
     .faq summary { cursor: pointer; font-weight: 600; color: var(--text-primary); }
     .faq details p { margin: 10px 0 2px; color: var(--text-secondary); line-height: 1.55; }
-    .cta-band { text-align: center; background: linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 30px 18px; }
-    .cta-band h2 { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0 0 8px; font-size: clamp(1.4rem, 3.4vw, 1.9rem); }
-    .cta-band p { margin: 0 0 18px; color: var(--text-secondary); }
-    .crumbs { font-size: 0.85rem; color: var(--text-muted); padding-top: 18px; }
-    .crumbs a { color: var(--accent-indigo); text-decoration: none; font-weight: 600; }
-    @media (min-width: 900px) { .app-hero-grid { grid-template-columns: 1.1fr 0.9fr; } }
+
+    /* Cierre */
+    .pq-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; color: #FFFFFF; border-radius: var(--radius-lg); padding: 32px 20px; background: linear-gradient(135deg, #4C2BD9 0%, #6A40E8 55%, #3B82F6 100%); box-shadow: var(--shadow-lg); }
+    .pq-cta h2 { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; font-size: clamp(1.4rem, 3.6vw, 2rem); }
+    .pq-cta p { margin: 0; color: rgba(255,255,255,0.9); }
+    .pq-cta a.mail { color: #FDE68A; font-weight: 700; }
+
+    @media (min-width: 640px) {
+      .pq-modes { grid-template-columns: repeat(5, 1fr); }
+      .pq-highlights { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .pq-hero-grid { grid-template-columns: 1.15fr 0.85fr; padding: 28px 0 56px; }
+      .pq-modes { grid-template-columns: repeat(9, 1fr); }
+      .pq-highlights { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { .pq-mode .ic { transition: none; } }
   </style>
 </head>
 <body>
@@ -117,36 +154,31 @@
   </header>
 
   <main>
-    <div class="container">
-      <nav class="crumbs" aria-label="Ubicación"><a href="../">Kinbloom</a> › Palabiq</nav>
-    </div>
-
-    <section class="app-hero">
-      <div class="container app-hero-grid">
-        <div>
-          <div class="app-hero-id">
-            <img src="../assets/palabiq/icono.png" alt="Ícono de Palabiq" width="72" height="72" />
-            <span class="badge badge-category">Juego de palabras · Android</span>
+    <section class="pq-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Ubicación"><a href="../">Kinbloom</a> › Palabiq</nav>
+        <div class="pq-hero-grid">
+          <div>
+            <div class="pq-logo"><img src="../assets/palabiq/icono.png" alt="Ícono de Palabiq" width="68" height="68" /></div>
+            <h1><span class="name">Palabiq</span><span class="sub">Juegos de palabras en español para desafiar tu ingenio</span></h1>
+            <p class="lead">Uní letras, buscá en la sopa de letras, adiviná la palabra secreta, armá cadenas y escaleras de palabras o relajate apretando burbujas.</p>
+            <ul class="pq-checks">
+              <li>9 juegos de palabras en una sola app</li>
+              <li>Se juega sin internet</li>
+              <li>Todo en español, con fichas grandes</li>
+            </ul>
+            <span class="pq-play" aria-disabled="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" /></svg>
+              Muy pronto en Google Play
+            </span>
+            <p class="pq-note">Gratis, con anuncios y compras opcionales.</p>
           </div>
-          <h1>Palabiq: <span>juegos de palabras</span> en español</h1>
-          <p class="lead">
-            Nueve juegos de palabras en una sola app: uní letras para formar palabras, buscá en la sopa de letras, adiviná la
-            palabra secreta, armá cadenas y escaleras de palabras o relajate apretando burbujas.
-          </p>
-          <ul class="check-list">
-            <li>9 juegos distintos, con cientos de niveles cada uno</li>
-            <li>Se juega sin conexión</li>
-            <li>Todo en español, con fichas grandes y fáciles de leer</li>
-          </ul>
-          <span class="btn btn-play" aria-disabled="true" style="opacity:.8;cursor:default">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" /></svg>
-            <span>Muy pronto en Google Play</span>
-          </span>
-          <p class="soon-note">Gratis, con anuncios y compras opcionales.</p>
-        </div>
-        <div class="hero-phones" aria-hidden="true">
-          <div class="phone-frame"><img src="../assets/palabiq/modos/clasico.jpg" alt="" width="480" height="853" /></div>
-          <div class="phone-frame"><img src="../assets/palabiq/modos/sopa.jpg" alt="" width="480" height="853" /></div>
+          <div class="pq-phone-wrap" aria-hidden="true">
+            <span class="pq-tile t1">A</span>
+            <span class="pq-tile t2">Q</span>
+            <span class="pq-tile t3">B</span>
+            <div class="pq-phone"><img src="../assets/palabiq/modos/clasico.jpg" alt="" width="480" height="853" /></div>
+          </div>
         </div>
       </div>
     </section>
@@ -155,63 +187,79 @@
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">9 juegos en una app</span>
-          <h2 class="section-title">Descubrí los juegos de Palabiq</h2>
-          <p class="section-subtitle">Cada uno pone a prueba algo distinto: el vocabulario, la vista, la memoria o la rapidez.</p>
+          <h2 class="section-title">Descubrí los 9 juegos de Palabiq</h2>
         </div>
-        <div class="modes-grid">
-          <article class="mode-card">
-            <img src="../assets/palabiq/modos/clasico.jpg" alt="Clásico de Palabiq: tablero de letras con una palabra formada" width="480" height="853" loading="lazy" />
-            <div><h3>Clásico: uní letras</h3><p>Uní letras vecinas en cualquier dirección y formá palabras. Fichas ×2 y ×3, rayos, candados y metas distintas en cada nivel.</p></div>
-          </article>
-          <article class="mode-card">
-            <img src="../assets/palabiq/modos/lluvia.jpg" alt="Lluvia de letras: fichas que caen" width="480" height="853" loading="lazy" />
-            <div><h3>Lluvia de letras</h3><p>Las fichas caen cada vez más rápido: explotá las letras o los colores que pide cada nivel y sumá combos.</p></div>
-          </article>
-          <article class="mode-card">
-            <img src="../assets/palabiq/modos/sopa.jpg" alt="Sopa de letras con un tema" width="480" height="853" loading="lazy" />
-            <div><h3>Sopa de letras</h3><p>Cada nivel tiene un tema: encontrá todas sus palabras escondidas entre las letras, sin reloj que apure.</p></div>
-          </article>
-          <article class="mode-card">
-            <img src="../assets/palabiq/modos/secreta.jpg" alt="Palabra secreta: adiviná letra por letra" width="480" height="853" loading="lazy" />
-            <div><h3>Palabra secreta</h3><p>Adiviná la palabra escondida letra por letra, con el tema como pista, antes de que se rompa el dirigible.</p></div>
-          </article>
-          <article class="mode-card">
-            <img src="../assets/palabiq/modos/pop.jpg" alt="Pop de palabras: burbujas para apretar" width="480" height="853" loading="lazy" />
-            <div><h3>Pop de palabras</h3><p>Apretá las burbujas en orden para formar palabras. En los niveles de pop libre solo hay que apretarlas, como un juguete antiestrés.</p></div>
-          </article>
-          <article class="mode-card">
-            <img src="../assets/palabiq/modos/domino.jpg" alt="Efecto dominó: cadena de palabras" width="480" height="853" loading="lazy" />
-            <div><h3>Efecto dominó</h3><p>Armá una cadena de palabras: cada una empieza con la última letra de la anterior.</p></div>
-          </article>
-          <article class="mode-card">
-            <img src="../assets/palabiq/modos/escalera.jpg" alt="Escalera de palabras" width="480" height="853" loading="lazy" />
-            <div><h3>Escalera de palabras</h3><p>Llevá la palabra de abajo hasta la de arriba cambiando una sola letra en cada escalón.</p></div>
-          </article>
-          <article class="mode-card">
-            <img src="../assets/palabiq/modos/memoria.jpg" alt="Memoria flash con palabras de un tema" width="480" height="853" loading="lazy" />
-            <div><h3>Memoria flash</h3><p>Mirá 9 palabras de un tema unos segundos. Después se tapan: acordate dónde estaba cada una.</p></div>
-          </article>
-          <article class="mode-card">
-            <img src="../assets/palabiq/modos/torre.jpg" alt="Torre de sílabas" width="480" height="853" loading="lazy" />
-            <div><h3>Torre de sílabas</h3><p>Encastrá las sílabas en la torre y armá todas las palabras del tema antes de que se acabe el tiempo.</p></div>
-          </article>
-        </div>
+        <nav class="pq-modes" aria-label="Juegos de Palabiq">
+          <a class="pq-mode" href="#modo-clasico" style="--c:#4F46E5"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.6 7.4 10.4 10.6M13.4 10.6 17.4 7.4M13.6 13.4 17.4 16.6"/></svg></span>Clásico</a>
+          <a class="pq-mode" href="#modo-lluvia" style="--c:#EC4899"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="7" height="7" rx="1.5"/><rect x="13" y="8" width="7" height="7" rx="1.5"/><path d="M7.5 14v6M16.5 18v3M5 18l2.5 2.5L10 18"/></svg></span>Lluvia de letras</a>
+          <a class="pq-mode" href="#modo-sopa" style="--c:#10B981"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span>Sopa de letras</a>
+          <a class="pq-mode" href="#modo-secreta" style="--c:#F59E0B"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.05-1.2 1.85V14.5"/><circle cx="12" cy="18.5" r="0.6" fill="currentColor"/></svg></span>Palabra secreta</a>
+          <a class="pq-mode" href="#modo-pop" style="--c:#8B5CF6"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="9" r="4.5"/><circle cx="16.5" cy="7" r="3"/><circle cx="15" cy="16.5" r="4"/></svg></span>Pop de palabras</a>
+          <a class="pq-mode" href="#modo-domino" style="--c:#06B6D4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>Efecto dominó</a>
+          <a class="pq-mode" href="#modo-escalera" style="--c:#F43F5E"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/></svg></span>Escalera</a>
+          <a class="pq-mode" href="#modo-memoria" style="--c:#22C55E"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Memoria flash</a>
+          <a class="pq-mode" href="#modo-torre" style="--c:#6366F1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="7" y="3" width="10" height="5" rx="1.2"/><rect x="4" y="9.5" width="16" height="5" rx="1.2"/><rect x="6" y="16" width="12" height="5" rx="1.2"/></svg></span>Torre de sílabas</a>
+        </nav>
       </div>
     </section>
 
     <section class="section" style="padding-top: 0;">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Por qué Palabiq</span>
-          <h2 class="section-title">Un juego de palabras para todos los días</h2>
+        <div class="pq-highlights">
+          <div class="pq-hl" style="--c:#2563EB;--soft:#DBEAFE"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l20 20"/><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 4.2-2.6M14.8 10.3A10 10 0 0 1 19 12.9M1.5 9a15 15 0 0 1 4.3-2.7M10.7 5a15 15 0 0 1 11.8 4"/><circle cx="12" cy="20" r="0.8" fill="currentColor"/></svg></span><div><h3>Jugá sin internet</h3><p>Los nueve juegos funcionan sin conexión: en el colectivo, de viaje o donde quieras.</p></div></div>
+          <div class="pq-hl" style="--c:#D97706;--soft:#FEF3C7"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg></span><div><h3>Poné a prueba tu mente</h3><p>Sumá vocabulario, memoria y agilidad mental con partidas cortas y niveles que suben de a poco.</p></div></div>
+          <div class="pq-hl" style="--c:#7C3AED;--soft:#EDE9FE"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12"/><path d="M8 15l2.5-6 2.5 6M8.8 13h3.4M15 9v6"/></svg></span><div><h3>Todo en español</h3><p>Palabras que usamos todos los días, temas para cada nivel y fichas grandes, fáciles de leer.</p></div></div>
+          <div class="pq-hl" style="--c:#DB2777;--soft:#FCE7F3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><div><h3>Premios y logros</h3><p>Racha diaria con cofres y monedas, más de 130 logros y personajes para desbloquear.</p></div></div>
+          <div class="pq-hl" style="--c:#059669;--soft:#D1FAE5"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div><h3>Ayudas cuando te trabás</h3><p>Pista, agitar, bomba, martillo y más, para seguir avanzando sin frustrarte.</p></div></div>
+          <div class="pq-hl" style="--c:#0891B2;--soft:#CFFAFE"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>Partidas cortas</h3><p>Un nivel dura unos minutos: ideal para cualquier rato libre.</p></div></div>
         </div>
-        <div class="feature-grid">
-          <div class="feature"><h3>Jugá sin internet</h3><p>Los nueve juegos funcionan sin conexión: en el colectivo, de viaje o donde quieras.</p></div>
-          <div class="feature"><h3>Entrená la cabeza</h3><p>Sumá vocabulario, memoria y agilidad mental con partidas cortas y niveles que suben de a poco.</p></div>
-          <div class="feature"><h3>Cómodo de leer</h3><p>Fichas grandes y colores claros: se juega con una mano y sin forzar la vista.</p></div>
-          <div class="feature"><h3>Premios y logros</h3><p>Racha diaria con cofres y monedas, más de 130 logros y personajes para desbloquear.</p></div>
-          <div class="feature"><h3>Ayudas cuando te trabás</h3><p>Pista, agitar, bomba, martillo y más, para seguir avanzando sin frustrarte.</p></div>
-          <div class="feature"><h3>Hecho en Argentina</h3><p>Todo en español, con palabras que usamos todos los días.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="como-se-juega" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Cómo se juega</span>
+          <h2 class="section-title">Cómo se juega cada juego de palabras</h2>
+          <p class="section-subtitle">Cada uno pone a prueba algo distinto: el vocabulario, la vista, la memoria o la rapidez.</p>
+        </div>
+        <div class="modes-grid">
+          <article class="mode-card" id="modo-clasico">
+            <img src="../assets/palabiq/modos/clasico.jpg" alt="Clásico de Palabiq: tablero de letras con una palabra formada" width="480" height="853" loading="lazy" />
+            <div><h3>Clásico: uní letras</h3><p>Uní letras vecinas en cualquier dirección y formá palabras. Fichas ×2 y ×3, rayos, candados y metas distintas en cada nivel.</p></div>
+          </article>
+          <article class="mode-card" id="modo-lluvia">
+            <img src="../assets/palabiq/modos/lluvia.jpg" alt="Lluvia de letras: fichas que caen" width="480" height="853" loading="lazy" />
+            <div><h3>Lluvia de letras</h3><p>Las fichas caen cada vez más rápido: explotá las letras o los colores que pide cada nivel y sumá combos.</p></div>
+          </article>
+          <article class="mode-card" id="modo-sopa">
+            <img src="../assets/palabiq/modos/sopa.jpg" alt="Sopa de letras con un tema" width="480" height="853" loading="lazy" />
+            <div><h3>Sopa de letras</h3><p>Cada nivel tiene un tema: encontrá todas sus palabras escondidas entre las letras, sin reloj que apure.</p></div>
+          </article>
+          <article class="mode-card" id="modo-secreta">
+            <img src="../assets/palabiq/modos/secreta.jpg" alt="Palabra secreta: adiviná letra por letra" width="480" height="853" loading="lazy" />
+            <div><h3>Palabra secreta</h3><p>Adiviná la palabra escondida letra por letra, con el tema como pista, antes de que se rompa el dirigible.</p></div>
+          </article>
+          <article class="mode-card" id="modo-pop">
+            <img src="../assets/palabiq/modos/pop.jpg" alt="Pop de palabras: burbujas para apretar" width="480" height="853" loading="lazy" />
+            <div><h3>Pop de palabras</h3><p>Apretá las burbujas en orden para formar palabras. En los niveles de pop libre solo hay que apretarlas, como un juguete antiestrés.</p></div>
+          </article>
+          <article class="mode-card" id="modo-domino">
+            <img src="../assets/palabiq/modos/domino.jpg" alt="Efecto dominó: cadena de palabras" width="480" height="853" loading="lazy" />
+            <div><h3>Efecto dominó</h3><p>Armá una cadena de palabras: cada una empieza con la última letra de la anterior.</p></div>
+          </article>
+          <article class="mode-card" id="modo-escalera">
+            <img src="../assets/palabiq/modos/escalera.jpg" alt="Escalera de palabras" width="480" height="853" loading="lazy" />
+            <div><h3>Escalera de palabras</h3><p>Llevá la palabra de abajo hasta la de arriba cambiando una sola letra en cada escalón.</p></div>
+          </article>
+          <article class="mode-card" id="modo-memoria">
+            <img src="../assets/palabiq/modos/memoria.jpg" alt="Memoria flash con palabras de un tema" width="480" height="853" loading="lazy" />
+            <div><h3>Memoria flash</h3><p>Mirá 9 palabras de un tema unos segundos. Después se tapan: acordate dónde estaba cada una.</p></div>
+          </article>
+          <article class="mode-card" id="modo-torre">
+            <img src="../assets/palabiq/modos/torre.jpg" alt="Torre de sílabas" width="480" height="853" loading="lazy" />
+            <div><h3>Torre de sílabas</h3><p>Encastrá las sílabas en la torre y armá todas las palabras del tema antes de que se acabe el tiempo.</p></div>
+          </article>
         </div>
       </div>
     </section>
@@ -249,10 +297,13 @@
 
     <section class="section" style="padding-top: 0;">
       <div class="container">
-        <div class="cta-band">
-          <h2>Palabiq llega muy pronto a Google Play</h2>
-          <p>¿Querés probarlo antes o contarnos algo? Escribinos a <a href="mailto:appskinbloom@gmail.com">appskinbloom@gmail.com</a>.</p>
-          <a href="../" class="btn btn-secondary">Conocé Kinbloom</a>
+        <div class="pq-cta">
+          <h2>¡Palabiq llega muy pronto a Google Play!</h2>
+          <p>¿Querés probarlo antes o contarnos algo? Escribinos a <a class="mail" href="mailto:appskinbloom@gmail.com">appskinbloom@gmail.com</a>.</p>
+          <span class="pq-play" aria-disabled="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" /></svg>
+            Muy pronto en Google Play
+          </span>
         </div>
       </div>
     </section>
