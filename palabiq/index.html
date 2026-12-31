@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Palabiq: juegos de palabras en español — sopa de letras, palabra secreta y más</title>
-  <meta name="description" content="Palabiq junta 9 juegos de palabras en español en una sola app para Android: uní letras, sopa de letras, palabra secreta, escalera, cadena de palabras y más. Se juega sin conexión." />
+  <meta name="description" content="Palabiq junta 10 juegos de palabras en español en una sola app para Android: uní letras, sopa de letras, palabra secreta, escalera, cadena de palabras y más. Se juega sin conexión." />
   <link rel="canonical" href="https://appskinbloom.github.io/palabiq/" />
   <meta name="theme-color" content="#FBFBFD" />
 
@@ -12,8 +12,8 @@
   <meta property="og:site_name" content="Kinbloom" />
   <meta property="og:locale" content="es_AR" />
   <meta property="og:url" content="https://appskinbloom.github.io/palabiq/" />
-  <meta property="og:title" content="Palabiq: 9 juegos de palabras en español" />
-  <meta property="og:description" content="Uní letras, buscá, adiviná, encadená y relajate. Nueve juegos de palabras en una sola app, todo en español." />
+  <meta property="og:title" content="Palabiq: 10 juegos de palabras en español" />
+  <meta property="og:description" content="Uní letras, buscá, adiviná, encadená y relajate. Diez juegos de palabras en una sola app, todo en español." />
   <meta property="og:image" content="https://appskinbloom.github.io/assets/palabiq/compartir.jpg" />
   <meta property="og:image:width" content="1024" />
   <meta property="og:image:height" content="500" />
@@ -36,7 +36,7 @@
         "applicationCategory": "GameApplication",
         "applicationSubCategory": "Juego de palabras",
         "inLanguage": "es",
-        "description": "Nueve juegos de palabras en español en una sola app: Clásico, Lluvia de letras, Sopa de letras, Palabra secreta, Pop de palabras, Efecto dominó, Escalera, Memoria flash y Torre de sílabas.",
+        "description": "Diez juegos de palabras en español en una sola app: Clásico, Lluvia de letras, Sopa de letras, Rueda de palabras, Palabra secreta, Pop de palabras, Efecto dominó, Escalera, Memoria flash y Torre de sílabas.",
         "image": "https://appskinbloom.github.io/assets/palabiq/icono.png",
         "url": "https://appskinbloom.github.io/palabiq/",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -53,7 +53,7 @@
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "¿Palabiq es gratis?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Se descarga y se juega gratis. Tiene anuncios y compras opcionales de monedas y gemas, y una compra para jugar sin publicidad." } },
-          { "@type": "Question", "name": "¿Se puede jugar sin internet?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Los nueve juegos funcionan sin conexión. Solo los anuncios y las compras necesitan internet." } },
+          { "@type": "Question", "name": "¿Se puede jugar sin internet?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Los diez juegos funcionan sin conexión. Solo los anuncios y las compras necesitan internet." } },
           { "@type": "Question", "name": "¿Está en español?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, todo: las palabras, los temas y los textos. Usa palabras que usamos todos los días." } },
           { "@type": "Question", "name": "¿En qué teléfonos funciona?", "acceptedAnswer": { "@type": "Answer", "text": "En teléfonos y tablets Android 8.0 o posterior." } },
           { "@type": "Question", "name": "¿Cuántos niveles tiene?", "acceptedAnswer": { "@type": "Answer", "text": "Cientos de niveles en cada juego, con una dificultad que sube de a poco." } }
@@ -93,12 +93,13 @@
     .pq-tile.t2 { top: 42%; right: 2%; transform: rotate(12deg); }
     .pq-tile.t3 { bottom: 6%; left: 10%; transform: rotate(8deg); width: 44px; height: 44px; font-size: 1.25rem; }
 
-    /* Los 9 juegos como íconos */
+    /* Los 10 juegos como íconos */
     .pq-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 10px; max-width: 900px; margin: 0 auto; }
     .pq-mode { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; text-decoration: none; color: var(--text-primary); font-weight: 600; font-size: 0.92rem; line-height: 1.25; }
     .pq-mode .ic { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; color: #FFFFFF; background: var(--c); box-shadow: 0 8px 18px -6px var(--c); transition: transform var(--transition-base); }
     .pq-mode .ic svg { width: 30px; height: 30px; }
     .pq-mode:hover .ic { transform: translateY(-3px); }
+    .pq-mode:last-child { grid-column: 2; }
 
     /* Bloques destacados */
     .pq-highlights { display: grid; gap: 16px; }
@@ -127,6 +128,7 @@
 
     @media (min-width: 640px) {
       .pq-modes { grid-template-columns: repeat(5, 1fr); }
+      .pq-mode:last-child { grid-column: auto; }
       .pq-highlights { grid-template-columns: repeat(2, 1fr); }
     }
     @media (min-width: 900px) {
@@ -240,7 +242,7 @@
             <h1><span class="name">Palabiq</span><span class="sub">Juegos de palabras en español para desafiar tu ingenio</span></h1>
             <p class="lead">Uní letras, buscá en la sopa de letras, adiviná la palabra secreta, armá cadenas y escaleras de palabras o relajate apretando burbujas.</p>
             <ul class="pq-checks">
-              <li>9 juegos de palabras en una sola app</li>
+              <li>10 juegos de palabras en una sola app</li>
               <li>Se juega sin internet</li>
               <li>Todo en español, con fichas grandes</li>
             </ul>
@@ -263,13 +265,14 @@
     <section class="section" id="juegos">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">9 juegos en una app</span>
-          <h2 class="section-title">Descubrí los 9 juegos de Palabiq</h2>
+          <span class="eyebrow">10 juegos en una app</span>
+          <h2 class="section-title">Descubrí los 10 juegos de Palabiq</h2>
         </div>
         <nav class="pq-modes" aria-label="Juegos de Palabiq">
           <a class="pq-mode" href="#modo-clasico" style="--c:#4F46E5"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.6 7.4 10.4 10.6M13.4 10.6 17.4 7.4M13.6 13.4 17.4 16.6"/></svg></span>Clásico</a>
           <a class="pq-mode" href="#modo-lluvia" style="--c:#EC4899"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="7" height="7" rx="1.5"/><rect x="13" y="8" width="7" height="7" rx="1.5"/><path d="M7.5 14v6M16.5 18v3M5 18l2.5 2.5L10 18"/></svg></span>Lluvia de letras</a>
           <a class="pq-mode" href="#modo-sopa" style="--c:#10B981"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span>Sopa de letras</a>
+          <a class="pq-mode" href="#modo-rueda" style="--c:#0D9488"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7" r="1.6"/><circle cx="7.5" cy="14.5" r="1.6"/><circle cx="16.5" cy="14.5" r="1.6"/><path d="M11.2 8.4 8.3 13.1M9.1 14.5h5.8"/></svg></span>Rueda de palabras</a>
           <a class="pq-mode" href="#modo-secreta" style="--c:#F59E0B"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.05-1.2 1.85V14.5"/><circle cx="12" cy="18.5" r="0.6" fill="currentColor"/></svg></span>Palabra secreta</a>
           <a class="pq-mode" href="#modo-pop" style="--c:#8B5CF6"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="9" r="4.5"/><circle cx="16.5" cy="7" r="3"/><circle cx="15" cy="16.5" r="4"/></svg></span>Pop de palabras</a>
           <a class="pq-mode" href="#modo-domino" style="--c:#06B6D4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>Efecto dominó</a>
@@ -283,10 +286,10 @@
     <section class="section" style="padding-top: 0;">
       <div class="container">
         <div class="pq-highlights">
-          <div class="pq-hl" style="--c:#2563EB;--soft:#DBEAFE"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l20 20"/><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 4.2-2.6M14.8 10.3A10 10 0 0 1 19 12.9M1.5 9a15 15 0 0 1 4.3-2.7M10.7 5a15 15 0 0 1 11.8 4"/><circle cx="12" cy="20" r="0.8" fill="currentColor"/></svg></span><div><h3>Jugá sin internet</h3><p>Los nueve juegos funcionan sin conexión: en el colectivo, de viaje o donde quieras.</p></div></div>
+          <div class="pq-hl" style="--c:#2563EB;--soft:#DBEAFE"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l20 20"/><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 4.2-2.6M14.8 10.3A10 10 0 0 1 19 12.9M1.5 9a15 15 0 0 1 4.3-2.7M10.7 5a15 15 0 0 1 11.8 4"/><circle cx="12" cy="20" r="0.8" fill="currentColor"/></svg></span><div><h3>Jugá sin internet</h3><p>Los diez juegos funcionan sin conexión: en el colectivo, de viaje o donde quieras.</p></div></div>
           <div class="pq-hl" style="--c:#D97706;--soft:#FEF3C7"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg></span><div><h3>Poné a prueba tu mente</h3><p>Sumá vocabulario, memoria y agilidad mental con partidas cortas y niveles que suben de a poco.</p></div></div>
           <div class="pq-hl" style="--c:#7C3AED;--soft:#EDE9FE"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12"/><path d="M8 15l2.5-6 2.5 6M8.8 13h3.4M15 9v6"/></svg></span><div><h3>Todo en español</h3><p>Palabras que usamos todos los días, temas para cada nivel y fichas grandes, fáciles de leer.</p></div></div>
-          <div class="pq-hl" style="--c:#DB2777;--soft:#FCE7F3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><div><h3>Premios y logros</h3><p>Racha diaria con cofres y monedas, más de 130 logros y personajes para desbloquear.</p></div></div>
+          <div class="pq-hl" style="--c:#DB2777;--soft:#FCE7F3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><div><h3>Premios y logros</h3><p>Racha diaria con cofres y monedas, más de 140 logros y personajes para desbloquear.</p></div></div>
           <div class="pq-hl" style="--c:#059669;--soft:#D1FAE5"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div><h3>Ayudas cuando te trabás</h3><p>Pista, agitar, bomba, martillo y más, para seguir avanzando sin frustrarte.</p></div></div>
           <div class="pq-hl" style="--c:#0891B2;--soft:#CFFAFE"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>Partidas cortas</h3><p>Un nivel dura unos minutos: ideal para cualquier rato libre.</p></div></div>
         </div>
@@ -312,6 +315,10 @@
           <article class="mode-card" id="modo-sopa">
             <img src="../assets/palabiq/modos/sopa.jpg" alt="Sopa de letras con un tema" width="480" height="853" loading="lazy" />
             <div><h3>Sopa de letras</h3><p>Cada nivel tiene un tema: encontrá todas sus palabras escondidas entre las letras, sin reloj que apure.</p></div>
+          </article>
+          <article class="mode-card" id="modo-rueda">
+            <img src="../assets/palabiq/modos/rueda.jpg" alt="Rueda de palabras: seis letras en círculo y las palabras que pide el nivel" width="480" height="853" loading="lazy" />
+            <div><h3>Rueda de palabras</h3><p>Siempre las mismas letras, muchas palabras: unilas en la rueda y completá las que pide cada nivel. Las palabras de más dan monedas extra.</p></div>
           </article>
           <article class="mode-card" id="modo-secreta">
             <img src="../assets/palabiq/modos/secreta.jpg" alt="Palabra secreta: adiviná letra por letra" width="480" height="853" loading="lazy" />
@@ -364,7 +371,7 @@
         </div>
         <div class="faq">
           <details><summary>¿Palabiq es gratis?</summary><p>Sí. Se descarga y se juega gratis. Tiene anuncios y compras opcionales de monedas y gemas, y una compra para jugar sin publicidad.</p></details>
-          <details><summary>¿Se puede jugar sin internet?</summary><p>Sí. Los nueve juegos funcionan sin conexión. Solo los anuncios y las compras necesitan internet.</p></details>
+          <details><summary>¿Se puede jugar sin internet?</summary><p>Sí. Los diez juegos funcionan sin conexión. Solo los anuncios y las compras necesitan internet.</p></details>
           <details><summary>¿Está en español?</summary><p>Sí, todo: las palabras, los temas y los textos. Usa palabras que usamos todos los días.</p></details>
           <details><summary>¿En qué teléfonos funciona?</summary><p>En teléfonos y tablets Android 8.0 o posterior.</p></details>
           <details><summary>¿Cuántos niveles tiene?</summary><p>Cientos de niveles en cada juego, con una dificultad que sube de a poco.</p></details>
